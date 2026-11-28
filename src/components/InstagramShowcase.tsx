@@ -148,8 +148,8 @@ export const InstagramShowcase: React.FC = () => {
             <strong className="text-[#C49BFF]">@rideretro</strong>,{' '}
             <strong className="text-white">2 cerita visual</strong>{' '}
             <strong className="text-[#00D4FF]">@yanisiatawriter</strong>, sampai{' '}
-            <strong className="text-white">2 Carousel edukasi</strong>. Klik play buat nonton
-            langsung 1 klik, atau swipe slide carousel-nya di sini.
+            <strong className="text-white">3 Carousel edukasi &amp; promo</strong>. Klik play buat
+            nonton langsung 1 klik, atau swipe slide carousel-nya di sini.
           </p>
 
           {/* Filter Pills */}
