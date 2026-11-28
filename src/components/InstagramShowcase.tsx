@@ -143,7 +143,7 @@ export const InstagramShowcase: React.FC = () => {
               {TOTAL_SAMPLE_VIEWS.toLocaleString('id-ID')}+ views organik
             </strong>
             ), <strong className="text-white">2 Video Iklan &amp; Brand</strong>,{' '}
-            <strong className="text-white">2 karya storytelling</strong>{' '}
+            <strong className="text-white">3 karya storytelling</strong>{' '}
             <strong className="text-[#C49BFF]">@rideretro</strong>, sampai{' '}
             <strong className="text-white">2 Carousel edukasi</strong>. Klik play buat nonton
             langsung 1 klik, atau swipe slide carousel-nya di sini.
