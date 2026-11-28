@@ -558,7 +558,7 @@ export const InstagramShowcase: React.FC = () => {
       {/* Fullscreen Carousel Lightbox Viewer */}
       {lightboxItem && lightboxItem.slides && (
         <div
-          className="fixed inset-0 z-[85] bg-black/88 backdrop-blur-md flex items-center justify-center p-4"
+          className="fixed inset-0 z-[95] bg-black/90 backdrop-blur-md flex items-center justify-center p-4"
           role="dialog"
           aria-modal="true"
           aria-label={`Preview carousel ${lightboxItem.title}`}
