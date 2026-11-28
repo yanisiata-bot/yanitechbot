@@ -1,0 +1,11 @@
+node_modules
+dist
+.git
+.vercel
+*.log
+*.tsbuildinfo
+
+# Exclude raw large media (>100MB); Vercel deploys only lightweight optimized assets in public/assets/showcase/web/
+public/assets/showcase/videos
+public/assets/showcase/carousel-1
+public/assets/showcase/carousel-2

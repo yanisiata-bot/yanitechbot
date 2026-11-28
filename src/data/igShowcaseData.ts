@@ -27,7 +27,7 @@ export const IG_SHOWCASE_ITEMS: IgShowcaseItem[] = [
     handle: '@yanitech',
     instagramUrl: 'https://www.instagram.com/reel/DYBbFTnvfUU/',
     coverUrl: './assets/showcase/web/vid-silica-cover.jpg',
-    videoUrl: './assets/showcase/videos/202604%20Silica%20Gel/202604%20Silica%20Gel.mp4',
+    videoUrl: './assets/showcase/web/vid-silica.mp4',
     accent: 'copper',
   },
   {
@@ -40,7 +40,7 @@ export const IG_SHOWCASE_ITEMS: IgShowcaseItem[] = [
     handle: '@yanitech',
     instagramUrl: 'https://www.instagram.com/reel/DYjlJsbvbIN/',
     coverUrl: './assets/showcase/web/vid-nohp-cover.jpg',
-    videoUrl: './assets/showcase/videos/202605%20No%20HP%20Lo%20MasterKey/202605%20No%20HP%20Lo%20MasterKey.mp4',
+    videoUrl: './assets/showcase/web/vid-nohp.mp4',
     accent: 'violet',
   },
   {
@@ -70,7 +70,7 @@ export const IG_SHOWCASE_ITEMS: IgShowcaseItem[] = [
     handle: '@yanitech',
     instagramUrl: 'https://www.instagram.com/reel/DZNPuQ6PNRE/',
     coverUrl: './assets/showcase/web/vid-erev-cover.jpg',
-    videoUrl: './assets/showcase/videos/202606%20Mobil%20Teknologi%20E-Rev/202606%20Mobil%20Teknologi%20E-Rev.mp4',
+    videoUrl: './assets/showcase/web/vid-erev.mp4',
     accent: 'neon',
   },
   {
@@ -83,7 +83,7 @@ export const IG_SHOWCASE_ITEMS: IgShowcaseItem[] = [
     handle: '@yanitech',
     instagramUrl: 'https://www.instagram.com/reel/DYERKWEvJuU/',
     coverUrl: './assets/showcase/web/vid-ev-macet-cover.jpg',
-    videoUrl: './assets/showcase/videos/202604%20EV(1)/202604%20EV(1).mp4',
+    videoUrl: './assets/showcase/web/vid-ev-macet.mp4',
     accent: 'neon',
   },
   {
@@ -114,7 +114,7 @@ export const IG_SHOWCASE_ITEMS: IgShowcaseItem[] = [
     handle: '@yanitech',
     instagramUrl: 'https://www.instagram.com/reel/DY7UpcBPvyV/',
     coverUrl: './assets/showcase/web/vid-notetaker-cover.jpg',
-    videoUrl: './assets/showcase/videos/202605%20AI%20Notetaker/202605%20AI%20Notetaker.mp4',
+    videoUrl: './assets/showcase/web/vid-notetaker.mp4',
     accent: 'violet',
   },
   {
@@ -127,8 +127,7 @@ export const IG_SHOWCASE_ITEMS: IgShowcaseItem[] = [
     handle: '@yanitech',
     instagramUrl: 'https://www.instagram.com/reel/DZBqzdjP2VQ/',
     coverUrl: './assets/showcase/web/vid-ev-ban-cover.jpg',
-    videoUrl:
-      './assets/showcase/videos/202606%20EV%20Hemat%20tapi%20Makan%20Ban%20Lo/202606%20EV%20Hemat%20tapi%20Makan%20Ban%20Lo.mp4',
+    videoUrl: './assets/showcase/web/vid-ev-ban.mp4',
     accent: 'copper',
   },
 ];

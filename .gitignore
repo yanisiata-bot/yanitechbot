@@ -3,6 +3,7 @@ dist
 .vercel
 .DS_Store
 *.log
+*.tsbuildinfo
 
 # Raw large media files (>100MB) stay safely on local PC; web-optimized assets live in public/assets/showcase/web/
 public/assets/showcase/videos/

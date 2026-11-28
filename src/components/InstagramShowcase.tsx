@@ -27,12 +27,6 @@ function getCircularOffset(index: number, active: number, length: number): numbe
   return diff;
 }
 
-/** Convert Instagram Reel URL into official embed iframe URL */
-function getInstagramEmbedUrl(url: string): string {
-  const clean = url.split('?')[0].replace(/\/$/, '');
-  return `${clean}/embed/`;
-}
-
 export const InstagramShowcase: React.FC = () => {
   const [filter, setFilter] = useState<FilterMode>('all');
   const [activeIndex, setActiveIndex] = useState(0);
@@ -268,17 +262,17 @@ export const InstagramShowcase: React.FC = () => {
                       : 'border-[#9E9E9E]/25 cursor-pointer hover:opacity-90'
                   }`}
                 >
-                  {/* Media Layer: Official Instagram Reels Embed OR Cover / Carousel Slide */}
-                  {isPlaying && item.type === 'video' ? (
-                    <div className="relative w-full h-full bg-[#0A1128]">
-                      <iframe
-                        src={getInstagramEmbedUrl(item.instagramUrl)}
-                        title={item.title}
-                        className="w-full h-full border-0 bg-[#0A1128]"
-                        allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
-                        allowFullScreen
-                      />
-                    </div>
+                  {/* Media Layer: 1-Click Faststart Web Video Player OR Cover / Carousel Slide */}
+                  {isPlaying && item.videoUrl ? (
+                    <video
+                      src={item.videoUrl}
+                      poster={item.coverUrl}
+                      controls
+                      autoPlay
+                      playsInline
+                      preload="metadata"
+                      className="w-full h-full object-cover bg-black"
+                    />
                   ) : (
                     <img
                       src={displayImg}
