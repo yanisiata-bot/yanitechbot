@@ -114,20 +114,20 @@ export const IG_SHOWCASE_ITEMS: IgShowcaseItem[] = [
     videoUrl: './assets/showcase/web/vid-ad-acer-swiftgo.mp4',
     accent: 'violet',
   },
-  // @rideretro Storytelling Series Ep. 1/6
+  // @rideretro Storytelling Series Ep. 2/6 (Toyota FJ40 OG Off-Road)
   {
-    id: 'vid-rideretro-lc1',
+    id: 'vid-rideretro-fj40',
     type: 'video',
     category: 'rideretro',
-    title: 'The Origin of the Land Cruiser — Legenda 4×4 yang Lahir dari Perang (Ep. 1/6)',
-    shortLabel: 'RideRetro · LC 1/6',
-    badgeLabel: 'Sejarah · Ep. 1/6',
+    title: 'Toyota FJ40: The OG Off-Road — Legenda Hardtop yang Bikin Dunia Jatuh Cinta (Ep. 2/6)',
+    shortLabel: 'RideRetro · FJ40',
+    badgeLabel: 'Sejarah · Ep. 2/6',
     typePillLabel: 'Storytelling',
     handle: '@rideretro',
     instagramUrl: 'https://www.instagram.com/rideretro/',
     instagramCtaLabel: 'Lihat Seri Sejarah Mobil @rideretro di Instagram',
-    coverUrl: './assets/showcase/web/vid-rideretro-lc1-cover.jpg',
-    videoUrl: './assets/showcase/web/vid-rideretro-lc1.mp4',
+    coverUrl: './assets/showcase/web/vid-rideretro-fj40-cover.jpg',
+    videoUrl: './assets/showcase/web/vid-rideretro-fj40.mp4',
     accent: 'copper',
   },
   {
