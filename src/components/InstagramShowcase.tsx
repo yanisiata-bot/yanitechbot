@@ -43,6 +43,7 @@ export const InstagramShowcase: React.FC = () => {
       reels: IG_SHOWCASE_ITEMS.filter((i) => i.category === 'reels').length,
       ads: IG_SHOWCASE_ITEMS.filter((i) => i.category === 'ads').length,
       rideretro: IG_SHOWCASE_ITEMS.filter((i) => i.category === 'rideretro').length,
+      writer: IG_SHOWCASE_ITEMS.filter((i) => i.category === 'writer').length,
       carousel: IG_SHOWCASE_ITEMS.filter((i) => i.category === 'carousel').length,
     }),
     []
@@ -123,7 +124,7 @@ export const InstagramShowcase: React.FC = () => {
         <div className="text-center max-w-3xl mx-auto">
           <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-[#9B5CFF]/45 bg-[#9B5CFF]/12 text-[#C49BFF] font-head font-bold text-[0.72rem] uppercase tracking-[0.14em]">
             <Instagram className="w-3.5 h-3.5" />
-            Karya Real · @yanitech &amp; @rideretro
+            Karya Real · @yanitech · @rideretro · @yanisiatawriter
           </span>
 
           <h2
@@ -143,8 +144,10 @@ export const InstagramShowcase: React.FC = () => {
               {TOTAL_SAMPLE_VIEWS.toLocaleString('id-ID')}+ views organik
             </strong>
             ), <strong className="text-white">2 Video Iklan &amp; Brand</strong>,{' '}
-            <strong className="text-white">3 karya storytelling</strong>{' '}
-            <strong className="text-[#C49BFF]">@rideretro</strong>, sampai{' '}
+            <strong className="text-white">3 karya otomotif</strong>{' '}
+            <strong className="text-[#C49BFF]">@rideretro</strong>,{' '}
+            <strong className="text-white">2 cerita visual</strong>{' '}
+            <strong className="text-[#00D4FF]">@yanisiatawriter</strong>, sampai{' '}
             <strong className="text-white">2 Carousel edukasi</strong>. Klik play buat nonton
             langsung 1 klik, atau swipe slide carousel-nya di sini.
           </p>
@@ -161,6 +164,7 @@ export const InstagramShowcase: React.FC = () => {
                 { id: 'reels', label: `Reels @yanitech (${counts.reels})` },
                 { id: 'ads', label: `Iklan & Brand (${counts.ads})` },
                 { id: 'rideretro', label: `@rideretro (${counts.rideretro})` },
+                { id: 'writer', label: `@yanisiatawriter (${counts.writer})` },
                 { id: 'carousel', label: `Carousel (${counts.carousel})` },
               ] as const
             ).map((tab) => {

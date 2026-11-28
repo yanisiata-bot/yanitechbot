@@ -1,5 +1,5 @@
 export type ShowcaseMediaType = 'video' | 'carousel';
-export type ShowcaseCategory = 'reels' | 'ads' | 'rideretro' | 'carousel';
+export type ShowcaseCategory = 'reels' | 'ads' | 'rideretro' | 'writer' | 'carousel';
 
 export interface IgShowcaseItem {
   id: string;
@@ -130,20 +130,52 @@ export const IG_SHOWCASE_ITEMS: IgShowcaseItem[] = [
     videoUrl: './assets/showcase/web/vid-rideretro-fj80.mp4',
     accent: 'copper',
   },
-  // @rideretro Storytelling Series Ep. 5/6 (Land Cruiser Shocking Glow-Up LC100–LC300)
+  // @rideretro Storytelling Series Ep. 6/6 (Toyota's Forgotten Heavy Duty Land Cruisers)
   {
-    id: 'vid-rideretro-lc5',
+    id: 'vid-rideretro-lc6',
     type: 'video',
     category: 'rideretro',
-    title: "Land Cruiser's Shocking Glow-Up! Dari Ikon Off-Road ke SUV Elite Luxury LC100–LC300 (Ep. 5/6)",
-    shortLabel: 'RideRetro · LC300',
-    badgeLabel: 'Sejarah · Ep. 5/6',
+    title: "Toyota's Forgotten Land Cruisers! Monster 40 Tahun & Legenda Heavy Duty Baru (Ep. 6/6)",
+    shortLabel: 'RideRetro · LC 6/6',
+    badgeLabel: 'Sejarah · Ep. 6/6',
     typePillLabel: 'Storytelling',
     handle: '@rideretro',
     instagramUrl: 'https://www.instagram.com/rideretro/',
     instagramCtaLabel: 'Lihat Seri Sejarah Mobil @rideretro di Instagram',
-    coverUrl: './assets/showcase/web/vid-rideretro-lc5-cover.jpg',
-    videoUrl: './assets/showcase/web/vid-rideretro-lc5.mp4',
+    coverUrl: './assets/showcase/web/vid-rideretro-lc6-cover.jpg',
+    videoUrl: './assets/showcase/web/vid-rideretro-lc6.mp4',
+    accent: 'violet',
+  },
+  // @yanisiatawriter Sci-Fi & Future Storytelling 1
+  {
+    id: 'vid-writer-2028',
+    type: 'video',
+    category: 'writer',
+    title: 'A Day in the Life (in 2028) — Short Storytelling Masa Depan AI',
+    shortLabel: 'Story · Life in 2028',
+    badgeLabel: 'Sci-Fi Story',
+    typePillLabel: 'Storytelling',
+    handle: '@yanisiatawriter',
+    instagramUrl: 'https://www.instagram.com/yanisiatawriter/',
+    instagramCtaLabel: 'Lihat Karya Cerita & Visual @yanisiatawriter di Instagram',
+    coverUrl: './assets/showcase/web/vid-writer-2028-cover.jpg',
+    videoUrl: './assets/showcase/web/vid-writer-2028.mp4',
+    accent: 'neon',
+  },
+  // @yanisiatawriter Sci-Fi & Future Storytelling 2
+  {
+    id: 'vid-writer-startrek',
+    type: 'video',
+    category: 'writer',
+    title: "Star Trek's Future is in Your Pocket — Ketika Sci-Fi Jadi Teknologi Harian",
+    shortLabel: 'Story · Star Trek',
+    badgeLabel: 'Future Tech Story',
+    typePillLabel: 'Storytelling',
+    handle: '@yanisiatawriter',
+    instagramUrl: 'https://www.instagram.com/yanisiatawriter/',
+    instagramCtaLabel: 'Lihat Karya Cerita & Visual @yanisiatawriter di Instagram',
+    coverUrl: './assets/showcase/web/vid-writer-startrek-cover.jpg',
+    videoUrl: './assets/showcase/web/vid-writer-startrek.mp4',
     accent: 'violet',
   },
   {
