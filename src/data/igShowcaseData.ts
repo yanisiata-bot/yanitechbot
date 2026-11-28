@@ -12,6 +12,7 @@ export interface IgShowcaseItem {
   badgeLabel?: string;
   typePillLabel?: string;
   handle: string;
+  socialPlatform?: 'instagram' | 'youtube';
   instagramUrl?: string;
   instagramCtaLabel?: string;
   coverUrl: string;
@@ -60,9 +61,10 @@ export const IG_SHOWCASE_ITEMS: IgShowcaseItem[] = [
     shortLabel: 'RideRetro · Intro',
     badgeLabel: 'Brand Intro',
     typePillLabel: 'Opening',
-    handle: '@rideretro',
-    instagramUrl: 'https://www.instagram.com/rideretro/',
-    instagramCtaLabel: 'Lihat Kanal Sejarah Mobil @rideretro di Instagram',
+    handle: '@RideRetro',
+    socialPlatform: 'youtube',
+    instagramUrl: 'https://www.youtube.com/@RideRetro',
+    instagramCtaLabel: 'Lihat Channel YouTube @RideRetro',
     coverUrl: './assets/showcase/web/vid-rideretro-opening-cover.jpg',
     videoUrl: './assets/showcase/web/vid-rideretro-opening.mp4',
     accent: 'neon',
@@ -123,9 +125,10 @@ export const IG_SHOWCASE_ITEMS: IgShowcaseItem[] = [
     shortLabel: 'RideRetro · FJ80',
     badgeLabel: 'Sejarah · Ep. 4/6',
     typePillLabel: 'Storytelling',
-    handle: '@rideretro',
-    instagramUrl: 'https://www.instagram.com/rideretro/',
-    instagramCtaLabel: 'Lihat Seri Sejarah Mobil @rideretro di Instagram',
+    handle: '@RideRetro',
+    socialPlatform: 'youtube',
+    instagramUrl: 'https://www.youtube.com/@RideRetro',
+    instagramCtaLabel: 'Lihat Seri Sejarah Mobil @RideRetro di YouTube',
     coverUrl: './assets/showcase/web/vid-rideretro-fj80-cover.jpg',
     videoUrl: './assets/showcase/web/vid-rideretro-fj80.mp4',
     accent: 'copper',
@@ -139,9 +142,10 @@ export const IG_SHOWCASE_ITEMS: IgShowcaseItem[] = [
     shortLabel: 'RideRetro · LC 6/6',
     badgeLabel: 'Sejarah · Ep. 6/6',
     typePillLabel: 'Storytelling',
-    handle: '@rideretro',
-    instagramUrl: 'https://www.instagram.com/rideretro/',
-    instagramCtaLabel: 'Lihat Seri Sejarah Mobil @rideretro di Instagram',
+    handle: '@RideRetro',
+    socialPlatform: 'youtube',
+    instagramUrl: 'https://www.youtube.com/@RideRetro',
+    instagramCtaLabel: 'Lihat Seri Sejarah Mobil @RideRetro di YouTube',
     coverUrl: './assets/showcase/web/vid-rideretro-lc6-cover.jpg',
     videoUrl: './assets/showcase/web/vid-rideretro-lc6.mp4',
     accent: 'violet',

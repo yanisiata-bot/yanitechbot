@@ -11,6 +11,7 @@ import {
   Maximize2,
   Play,
   X,
+  Youtube,
 } from 'lucide-react';
 import {
   IG_SHOWCASE_ITEMS,
@@ -438,11 +439,28 @@ export const InstagramShowcase: React.FC = () => {
                             target="_blank"
                             rel="noopener noreferrer"
                             onClick={(e) => e.stopPropagation()}
-                            title={`Buka di Instagram (${item.handle})`}
-                            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white/15 hover:bg-gradient-to-r hover:from-[#B87333] hover:to-[#E87A2B] border border-white/20 text-[0.7rem] font-head font-semibold text-white transition-all"
+                            title={
+                              item.socialPlatform === 'youtube'
+                                ? `Buka channel YouTube ${item.handle}`
+                                : `Buka di Instagram (${item.handle})`
+                            }
+                            className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white/15 border border-white/20 text-[0.7rem] font-head font-semibold text-white transition-all ${
+                              item.socialPlatform === 'youtube'
+                                ? 'hover:bg-gradient-to-r hover:from-[#DC2626] hover:to-[#EF4444]'
+                                : 'hover:bg-gradient-to-r hover:from-[#B87333] hover:to-[#E87A2B]'
+                            }`}
                           >
-                            <Instagram className="w-3 h-3" />
-                            <span>IG</span>
+                            {item.socialPlatform === 'youtube' ? (
+                              <>
+                                <Youtube className="w-3 h-3 text-[#FF5E57]" />
+                                <span>YT</span>
+                              </>
+                            ) : (
+                              <>
+                                <Instagram className="w-3 h-3" />
+                                <span>IG</span>
+                              </>
+                            )}
                             <ExternalLink className="w-2.5 h-2.5" />
                           </a>
                         ) : (
@@ -488,7 +506,11 @@ export const InstagramShowcase: React.FC = () => {
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-[#162038]/90 border border-[#9B5CFF]/40 hover:border-[#00D4FF] text-slate-200 hover:text-white font-head font-semibold transition-colors"
               >
-                <Instagram className="w-3.5 h-3.5 text-[#C49BFF]" />
+                {activeItem.socialPlatform === 'youtube' ? (
+                  <Youtube className="w-4 h-4 text-[#FF5E57]" />
+                ) : (
+                  <Instagram className="w-3.5 h-3.5 text-[#C49BFF]" />
+                )}
                 {activeItem.instagramCtaLabel ||
                   `Lihat Postingan Asli di Instagram ${activeItem.handle}`}
                 <ExternalLink className="w-3 h-3 text-[#00D4FF]" />
