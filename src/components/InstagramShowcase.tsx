@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   ChevronLeft,
   ChevronRight,
+  Clapperboard,
   Eye,
   ExternalLink,
   Film,
@@ -14,10 +15,11 @@ import {
 import {
   IG_SHOWCASE_ITEMS,
   IgShowcaseItem,
+  ShowcaseCategory,
   TOTAL_SAMPLE_VIEWS,
 } from '../data/igShowcaseData';
 
-type FilterMode = 'all' | 'video' | 'carousel';
+type FilterMode = 'all' | ShowcaseCategory;
 
 /** Compute shortest circular offset in [-floor(n/2), floor(n/2)] */
 function getCircularOffset(index: number, active: number, length: number): number {
@@ -35,9 +37,20 @@ export const InstagramShowcase: React.FC = () => {
   const [lightboxItem, setLightboxItem] = useState<IgShowcaseItem | null>(null);
   const touchStartX = useRef<number | null>(null);
 
+  const counts = useMemo(
+    () => ({
+      all: IG_SHOWCASE_ITEMS.length,
+      reels: IG_SHOWCASE_ITEMS.filter((i) => i.category === 'reels').length,
+      ads: IG_SHOWCASE_ITEMS.filter((i) => i.category === 'ads').length,
+      rideretro: IG_SHOWCASE_ITEMS.filter((i) => i.category === 'rideretro').length,
+      carousel: IG_SHOWCASE_ITEMS.filter((i) => i.category === 'carousel').length,
+    }),
+    []
+  );
+
   const items = useMemo(() => {
     if (filter === 'all') return IG_SHOWCASE_ITEMS;
-    return IG_SHOWCASE_ITEMS.filter((i) => i.type === filter);
+    return IG_SHOWCASE_ITEMS.filter((i) => i.category === filter);
   }, [filter]);
 
   const safeActiveIndex = items.length > 0 ? activeIndex % items.length : 0;
@@ -106,11 +119,11 @@ export const InstagramShowcase: React.FC = () => {
       />
 
       <div className="relative max-w-[1280px] mx-auto px-4 sm:px-8 lg:px-12">
-        {/* Centered Header (Reference-style pill + 2-line display headline) */}
+        {/* Centered Header */}
         <div className="text-center max-w-3xl mx-auto">
           <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-[#9B5CFF]/45 bg-[#9B5CFF]/12 text-[#C49BFF] font-head font-bold text-[0.72rem] uppercase tracking-[0.14em]">
             <Instagram className="w-3.5 h-3.5" />
-            Karya Real · Instagram @yanitech
+            Karya Real · @yanitech &amp; @rideretro
           </span>
 
           <h2
@@ -124,26 +137,31 @@ export const InstagramShowcase: React.FC = () => {
           </h2>
 
           <p className="mt-4 text-slate-300 text-sm sm:text-base leading-relaxed">
-            Bukan contoh comotan — ini <strong className="text-white">6 Reels Video</strong> asli{' '}
+            Bukan contoh comotan — mulai dari <strong className="text-white">6 Reels</strong>{' '}
             <strong className="text-[#00D4FF]">@yanitech</strong> (tembus{' '}
             <strong className="text-[#F2A359]">
               {TOTAL_SAMPLE_VIEWS.toLocaleString('id-ID')}+ views organik
             </strong>
-            ) plus <strong className="text-white">2 Carousel edukasi</strong>. Klik play buat
-            nonton langsung, atau swipe slide carousel-nya di sini.
+            ), <strong className="text-white">2 Video Iklan &amp; Brand</strong>,{' '}
+            <strong className="text-white">2 karya storytelling</strong>{' '}
+            <strong className="text-[#C49BFF]">@rideretro</strong>, sampai{' '}
+            <strong className="text-white">2 Carousel edukasi</strong>. Klik play buat nonton
+            langsung 1 klik, atau swipe slide carousel-nya di sini.
           </p>
 
           {/* Filter Pills */}
           <div
             role="tablist"
-            aria-label="Filter tipe konten Instagram YaniTech"
+            aria-label="Filter kategori karya YaniTech"
             className="mt-7 inline-flex flex-wrap justify-center gap-2"
           >
             {(
               [
-                { id: 'all', label: `Semua (${IG_SHOWCASE_ITEMS.length})` },
-                { id: 'video', label: 'Top Reels Video (6)' },
-                { id: 'carousel', label: 'Carousel Interaktif (2)' },
+                { id: 'all', label: `Semua (${counts.all})` },
+                { id: 'reels', label: `Reels @yanitech (${counts.reels})` },
+                { id: 'ads', label: `Iklan & Brand (${counts.ads})` },
+                { id: 'rideretro', label: `@rideretro (${counts.rideretro})` },
+                { id: 'carousel', label: `Carousel (${counts.carousel})` },
               ] as const
             ).map((tab) => {
               const active = filter === tab.id;
@@ -320,6 +338,11 @@ export const InstagramShowcase: React.FC = () => {
                           <Eye className="w-3.5 h-3.5 text-[#E87A2B]" />
                           {item.viewsLabel}
                         </span>
+                      ) : item.type === 'video' && item.badgeLabel ? (
+                        <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/75 backdrop-blur-md border border-[#00D4FF]/55 text-[0.72rem] font-mono font-bold text-[#7DE7FF]">
+                          <Clapperboard className="w-3.5 h-3.5 text-[#00D4FF]" />
+                          {item.badgeLabel}
+                        </span>
                       ) : (
                         <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/75 backdrop-blur-md border border-[#9B5CFF]/55 text-[0.72rem] font-mono font-bold text-[#C49BFF]">
                           <Images className="w-3.5 h-3.5" />
@@ -344,7 +367,8 @@ export const InstagramShowcase: React.FC = () => {
                         <span className="inline-flex items-center gap-1 px-2 py-1 rounded-full bg-black/65 backdrop-blur-md border border-white/15 text-[0.65rem] font-head font-semibold text-slate-200">
                           {item.type === 'video' ? (
                             <>
-                              <Film className="w-3 h-3 text-[#00D4FF]" /> Reels
+                              <Film className="w-3 h-3 text-[#00D4FF]" />{' '}
+                              {item.typePillLabel || 'Reels'}
                             </>
                           ) : (
                             'Carousel'
@@ -396,7 +420,7 @@ export const InstagramShowcase: React.FC = () => {
                     </>
                   )}
 
-                  {/* Bottom Caption & Instagram Bar */}
+                  {/* Bottom Caption & Instagram / Spec Bar */}
                   {!isPlaying && (
                     <div className="absolute inset-x-0 bottom-0 z-20 bg-gradient-to-t from-black/95 via-black/75 to-transparent pt-12 pb-3.5 px-3.5">
                       <p className="font-head font-bold text-[0.86rem] sm:text-[0.92rem] text-white leading-snug line-clamp-2">
@@ -404,18 +428,24 @@ export const InstagramShowcase: React.FC = () => {
                       </p>
                       <div className="mt-2.5 flex items-center justify-between gap-2">
                         <span className="text-xs font-mono text-slate-300">{item.handle}</span>
-                        <a
-                          href={item.instagramUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          onClick={(e) => e.stopPropagation()}
-                          title="Buka postingan asli di Instagram"
-                          className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white/15 hover:bg-gradient-to-r hover:from-[#B87333] hover:to-[#E87A2B] border border-white/20 text-[0.7rem] font-head font-semibold text-white transition-all"
-                        >
-                          <Instagram className="w-3 h-3" />
-                          <span>IG</span>
-                          <ExternalLink className="w-2.5 h-2.5" />
-                        </a>
+                        {item.instagramUrl ? (
+                          <a
+                            href={item.instagramUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            onClick={(e) => e.stopPropagation()}
+                            title={`Buka di Instagram (${item.handle})`}
+                            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white/15 hover:bg-gradient-to-r hover:from-[#B87333] hover:to-[#E87A2B] border border-white/20 text-[0.7rem] font-head font-semibold text-white transition-all"
+                          >
+                            <Instagram className="w-3 h-3" />
+                            <span>IG</span>
+                            <ExternalLink className="w-2.5 h-2.5" />
+                          </a>
+                        ) : (
+                          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white/10 border border-white/15 text-[0.68rem] font-head font-semibold text-slate-200">
+                            Showcase
+                          </span>
+                        )}
                       </div>
                     </div>
                   )}
@@ -435,7 +465,7 @@ export const InstagramShowcase: React.FC = () => {
           </button>
         </div>
 
-        {/* Active Item Quick Action Bar (when video is playing or for easy IG jump) */}
+        {/* Active Item Quick Action Bar */}
         {activeItem && (
           <div className="mt-5 flex flex-wrap items-center justify-center gap-3 text-xs">
             {playingId === activeItem.id && (
@@ -447,20 +477,28 @@ export const InstagramShowcase: React.FC = () => {
                 Tutup Player
               </button>
             )}
-            <a
-              href={activeItem.instagramUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-[#162038]/90 border border-[#9B5CFF]/40 hover:border-[#00D4FF] text-slate-200 hover:text-white font-head font-semibold transition-colors"
-            >
-              <Instagram className="w-3.5 h-3.5 text-[#C49BFF]" />
-              Lihat Postingan Asli di Instagram @yanitech
-              <ExternalLink className="w-3 h-3 text-[#00D4FF]" />
-            </a>
+            {activeItem.instagramUrl ? (
+              <a
+                href={activeItem.instagramUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-[#162038]/90 border border-[#9B5CFF]/40 hover:border-[#00D4FF] text-slate-200 hover:text-white font-head font-semibold transition-colors"
+              >
+                <Instagram className="w-3.5 h-3.5 text-[#C49BFF]" />
+                {activeItem.instagramCtaLabel ||
+                  `Lihat Postingan Asli di Instagram ${activeItem.handle}`}
+                <ExternalLink className="w-3 h-3 text-[#00D4FF]" />
+              </a>
+            ) : (
+              <span className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-[#162038]/90 border border-[#00D4FF]/35 text-slate-200 font-head font-semibold">
+                <Clapperboard className="w-3.5 h-3.5 text-[#00D4FF]" />
+                Contoh Produksi Video Iklan &amp; Brand — Bisa Custom untuk Bisnis Kamu
+              </span>
+            )}
           </div>
         )}
 
-        {/* Pill Pagination Dots (Reference-style) */}
+        {/* Pill Pagination Dots */}
         <div className="mt-5 flex items-center justify-center gap-2" aria-label="Navigasi slide">
           {items.map((it, idx) => {
             const active = idx === safeActiveIndex;
@@ -480,8 +518,8 @@ export const InstagramShowcase: React.FC = () => {
           })}
         </div>
 
-        {/* Bottom Filmstrip Thumbnail Selector (echoing reference bottom proof strip) */}
-        <div className="mt-8 flex items-center justify-start lg:justify-center gap-3 overflow-x-auto pb-2 px-1">
+        {/* Bottom Filmstrip Thumbnail Selector */}
+        <div className="mt-8 flex items-center justify-start xl:justify-center gap-3 overflow-x-auto pb-2 px-1">
           {items.map((it, idx) => {
             const active = idx === safeActiveIndex;
             return (
@@ -503,7 +541,9 @@ export const InstagramShowcase: React.FC = () => {
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                   />
                   <span className="absolute bottom-1 left-1 px-1.5 py-0.5 rounded bg-black/75 text-[0.6rem] font-mono text-white">
-                    {it.type === 'video' ? it.viewsLabel : `${it.slides?.length} Slide`}
+                    {it.type === 'video'
+                      ? it.viewsLabel || it.badgeLabel || 'Video'
+                      : `${it.slides?.length} Slide`}
                   </span>
                 </div>
                 <p className="p-2 font-head font-semibold text-[0.68rem] text-slate-200 truncate">
@@ -589,14 +629,16 @@ export const InstagramShowcase: React.FC = () => {
                   />
                 ))}
               </div>
-              <a
-                href={lightboxItem.instagramUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-gradient-to-r from-[#B87333] to-[#E87A2B] text-white font-head font-semibold text-xs"
-              >
-                Buka di Instagram <ExternalLink className="w-3 h-3" />
-              </a>
+              {lightboxItem.instagramUrl && (
+                <a
+                  href={lightboxItem.instagramUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-gradient-to-r from-[#B87333] to-[#E87A2B] text-white font-head font-semibold text-xs"
+                >
+                  Buka di Instagram <ExternalLink className="w-3 h-3" />
+                </a>
+              )}
             </div>
           </div>
         </div>

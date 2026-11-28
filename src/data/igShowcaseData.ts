@@ -1,14 +1,19 @@
 export type ShowcaseMediaType = 'video' | 'carousel';
+export type ShowcaseCategory = 'reels' | 'ads' | 'rideretro' | 'carousel';
 
 export interface IgShowcaseItem {
   id: string;
   type: ShowcaseMediaType;
+  category: ShowcaseCategory;
   title: string;
   shortLabel: string;
   viewsLabel?: string;
   viewsCount?: number;
+  badgeLabel?: string;
+  typePillLabel?: string;
   handle: string;
-  instagramUrl: string;
+  instagramUrl?: string;
+  instagramCtaLabel?: string;
   coverUrl: string;
   videoUrl?: string;
   slides?: string[];
@@ -16,27 +21,61 @@ export interface IgShowcaseItem {
 }
 
 export const IG_SHOWCASE_ITEMS: IgShowcaseItem[] = [
-  // Top-viewed Reels sorted highest views first (Silica Gel 42.7K centered by default!)
+  // Flagship top-viewed Reel centered by default
   {
     id: 'vid-silica-gel',
     type: 'video',
+    category: 'reels',
     title: 'Silica Gel si Penyelamat Jutaan Rupiah',
     shortLabel: 'Silica Gel',
     viewsLabel: '42,700 Views',
     viewsCount: 42700,
+    typePillLabel: 'Reels',
     handle: '@yanitech',
     instagramUrl: 'https://www.instagram.com/reel/DYBbFTnvfUU/',
     coverUrl: './assets/showcase/web/vid-silica-cover.jpg',
     videoUrl: './assets/showcase/web/vid-silica.mp4',
     accent: 'copper',
   },
+  // Commercial / Spec Ad 1: Car Ad
+  {
+    id: 'vid-ad-chery-j6',
+    type: 'video',
+    category: 'ads',
+    title: 'Chery J6 IWD — Video Iklan Mobil Cinematic (Spec Ad)',
+    shortLabel: 'Ads · Chery J6',
+    badgeLabel: 'Iklan Mobil',
+    typePillLabel: 'Commercial',
+    handle: 'YaniTech · Spec Ad',
+    coverUrl: './assets/showcase/web/vid-ad-chery-j6-cover.jpg',
+    videoUrl: './assets/showcase/web/vid-ad-chery-j6.mp4',
+    accent: 'copper',
+  },
+  // @rideretro Brand Intro
+  {
+    id: 'vid-rideretro-opening',
+    type: 'video',
+    category: 'rideretro',
+    title: 'RideRetro Opening Scene — Bumper Intro Kanal Sejarah Mobil',
+    shortLabel: 'RideRetro · Intro',
+    badgeLabel: 'Brand Intro',
+    typePillLabel: 'Opening',
+    handle: '@rideretro',
+    instagramUrl: 'https://www.instagram.com/rideretro/',
+    instagramCtaLabel: 'Lihat Kanal Sejarah Mobil @rideretro di Instagram',
+    coverUrl: './assets/showcase/web/vid-rideretro-opening-cover.jpg',
+    videoUrl: './assets/showcase/web/vid-rideretro-opening.mp4',
+    accent: 'neon',
+  },
   {
     id: 'vid-no-hp-masterkey',
     type: 'video',
+    category: 'reels',
     title: 'Nomor HP lo adalah kunci brankas digital',
     shortLabel: 'No HP MasterKey',
     viewsLabel: '18,900 Views',
     viewsCount: 18900,
+    typePillLabel: 'Reels',
     handle: '@yanitech',
     instagramUrl: 'https://www.instagram.com/reel/DYjlJsbvbIN/',
     coverUrl: './assets/showcase/web/vid-nohp-cover.jpg',
@@ -46,6 +85,7 @@ export const IG_SHOWCASE_ITEMS: IgShowcaseItem[] = [
   {
     id: 'carousel-1-rem-panas',
     type: 'carousel',
+    category: 'carousel',
     title: 'Nyawa Melayang di Turunan Tajam! (Rem Terlalu Panas)',
     shortLabel: 'Carousel · Rem Panas',
     handle: '@yanitech',
@@ -60,13 +100,45 @@ export const IG_SHOWCASE_ITEMS: IgShowcaseItem[] = [
     ],
     accent: 'copper',
   },
+  // Commercial / Spec Ad 2: Tech Product Ad
+  {
+    id: 'vid-ad-acer-swiftgo',
+    type: 'video',
+    category: 'ads',
+    title: 'Acer Swift Go 14 AI — Video Iklan Produk Tech Vertical',
+    shortLabel: 'Ads · Acer SwiftGo',
+    badgeLabel: 'Tech Product Ad',
+    typePillLabel: 'Commercial',
+    handle: 'YaniTech · Spec Ad',
+    coverUrl: './assets/showcase/web/vid-ad-acer-swiftgo-cover.jpg',
+    videoUrl: './assets/showcase/web/vid-ad-acer-swiftgo.mp4',
+    accent: 'violet',
+  },
+  // @rideretro Storytelling Series Ep. 1/6
+  {
+    id: 'vid-rideretro-lc1',
+    type: 'video',
+    category: 'rideretro',
+    title: 'The Origin of the Land Cruiser — Legenda 4×4 yang Lahir dari Perang (Ep. 1/6)',
+    shortLabel: 'RideRetro · LC 1/6',
+    badgeLabel: 'Sejarah · Ep. 1/6',
+    typePillLabel: 'Storytelling',
+    handle: '@rideretro',
+    instagramUrl: 'https://www.instagram.com/rideretro/',
+    instagramCtaLabel: 'Lihat Seri Sejarah Mobil @rideretro di Instagram',
+    coverUrl: './assets/showcase/web/vid-rideretro-lc1-cover.jpg',
+    videoUrl: './assets/showcase/web/vid-rideretro-lc1.mp4',
+    accent: 'copper',
+  },
   {
     id: 'vid-erev',
     type: 'video',
+    category: 'reels',
     title: 'Isi bensin tapi mesinnya nggak nyambung ke roda? Buat apa?!',
     shortLabel: 'Teknologi E-REV',
     viewsLabel: '9,718 Views',
     viewsCount: 9718,
+    typePillLabel: 'Reels',
     handle: '@yanitech',
     instagramUrl: 'https://www.instagram.com/reel/DZNPuQ6PNRE/',
     coverUrl: './assets/showcase/web/vid-erev-cover.jpg',
@@ -76,10 +148,12 @@ export const IG_SHOWCASE_ITEMS: IgShowcaseItem[] = [
   {
     id: 'vid-ev-macet',
     type: 'video',
+    category: 'reels',
     title: 'Macet Total = Bakar Uang? Logika EV ini bikin Rupiah nggak nguap sia-sia',
     shortLabel: 'Logika EV Macet',
     viewsLabel: '9,447 Views',
     viewsCount: 9447,
+    typePillLabel: 'Reels',
     handle: '@yanitech',
     instagramUrl: 'https://www.instagram.com/reel/DYERKWEvJuU/',
     coverUrl: './assets/showcase/web/vid-ev-macet-cover.jpg',
@@ -89,6 +163,7 @@ export const IG_SHOWCASE_ITEMS: IgShowcaseItem[] = [
   {
     id: 'carousel-2-matiin-ac',
     type: 'carousel',
+    category: 'carousel',
     title: 'Matiin AC pas Nyalip? Fakta atau Mitos?',
     shortLabel: 'Carousel · Matiin AC',
     handle: '@yanitech',
@@ -107,10 +182,12 @@ export const IG_SHOWCASE_ITEMS: IgShowcaseItem[] = [
   {
     id: 'vid-ai-notetaker',
     type: 'video',
+    category: 'reels',
     title: 'Meeting berjam-jam tapi nggak ada hasil? (AI Notetaker)',
     shortLabel: 'AI Notetaker',
     viewsLabel: '3,044 Views',
     viewsCount: 3044,
+    typePillLabel: 'Reels',
     handle: '@yanitech',
     instagramUrl: 'https://www.instagram.com/reel/DY7UpcBPvyV/',
     coverUrl: './assets/showcase/web/vid-notetaker-cover.jpg',
@@ -120,10 +197,12 @@ export const IG_SHOWCASE_ITEMS: IgShowcaseItem[] = [
   {
     id: 'vid-ev-ban',
     type: 'video',
+    category: 'reels',
     title: 'Punya mobil listrik hemat segala, tapi siap-siap boncos ganti ban!',
     shortLabel: 'EV Makan Ban',
     viewsLabel: '1,980 Views',
     viewsCount: 1980,
+    typePillLabel: 'Reels',
     handle: '@yanitech',
     instagramUrl: 'https://www.instagram.com/reel/DZBqzdjP2VQ/',
     coverUrl: './assets/showcase/web/vid-ev-ban-cover.jpg',
