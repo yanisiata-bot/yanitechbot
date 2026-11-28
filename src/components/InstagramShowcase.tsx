@@ -496,7 +496,7 @@ export const InstagramShowcase: React.FC = () => {
             ) : (
               <span className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-[#162038]/90 border border-[#00D4FF]/35 text-slate-200 font-head font-semibold">
                 <Clapperboard className="w-3.5 h-3.5 text-[#00D4FF]" />
-                Contoh Produksi Video Iklan &amp; Brand — Bisa Custom untuk Bisnis Kamu
+                Contoh Produksi Konten &amp; Brand — Bisa Custom untuk Bisnis Kamu
               </span>
             )}
           </div>
