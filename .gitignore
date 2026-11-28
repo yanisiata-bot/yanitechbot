@@ -1,0 +1,10 @@
+node_modules
+dist
+.vercel
+.DS_Store
+*.log
+
+# Raw large media files (>100MB) stay safely on local PC; web-optimized assets live in public/assets/showcase/web/
+public/assets/showcase/videos/
+public/assets/showcase/carousel-1/
+public/assets/showcase/carousel-2/
