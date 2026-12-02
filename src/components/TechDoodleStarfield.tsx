@@ -153,12 +153,16 @@ function generateDoodleStars(): DoodleStar[] {
       const x = Math.min(97, Math.max(3, c * cellW + (0.14 + rand() * 0.72) * cellW));
       const y = Math.min(97, Math.max(3, r * cellH + (0.14 + rand() * 0.72) * cellH));
 
+      const baseSize = 15 + rand() * 8; // 15px - 23px
+      const isFeaturedLarger = rand() < 0.38;
+      const size = Math.round(isFeaturedLarger ? baseSize * 1.2 : baseSize); // featured icons ~20% bigger (up to ~28px)
+
       stars.push({
         id: idx,
         kind: deck[idx % deck.length],
         x: Number(x.toFixed(2)),
         y: Number(y.toFixed(2)),
-        size: Math.round(15 + rand() * 8), // 15px - 23px (~20% larger starry doodles)
+        size,
         rotate: Math.round(-22 + rand() * 44),
         baseOpacity: Number((0.26 + rand() * 0.16).toFixed(2)),
         twinkleDuration: Number((4.2 + rand() * 5.2).toFixed(2)),
