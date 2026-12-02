@@ -16,7 +16,16 @@ type DoodleKind =
   | 'chat'
   | 'gear'
   | 'globe'
-  | 'database';
+  | 'database'
+  | 'car'
+  | 'plane'
+  | 'starwars'
+  | 'startrek'
+  | 'cake'
+  | 'drumstick'
+  | 'bread'
+  | 'like'
+  | 'thumbsUp';
 
 type StarTone = 'cyan' | 'violet' | 'amber' | 'silver';
 
@@ -25,9 +34,9 @@ interface DoodleStar {
   kind: DoodleKind;
   x: number; // viewport % (0..100)
   y: number; // viewport % (0..100)
-  size: number; // px (12..19)
+  size: number; // px (15..23)
   rotate: number; // deg
-  baseOpacity: number; // 0.14..0.28
+  baseOpacity: number; // 0.26..0.42
   twinkleDuration: number; // seconds
   twinkleDelay: number; // seconds
   tone: StarTone;
@@ -64,6 +73,15 @@ const DOODLE_KINDS: DoodleKind[] = [
   'gear',
   'globe',
   'database',
+  'car',
+  'plane',
+  'starwars',
+  'startrek',
+  'cake',
+  'drumstick',
+  'bread',
+  'like',
+  'thumbsUp',
 ];
 
 const TONES: StarTone[] = ['cyan', 'violet', 'silver', 'amber', 'cyan', 'silver'];
@@ -110,6 +128,18 @@ function generateDoodleStars(): DoodleStar[] {
   const rand = createRng(20261202);
   const cols = 9;
   const rows = 7;
+
+  // Balanced shuffled deck so every single icon type (tech + custom fun doodles) appears 2-3 times
+  const deck: DoodleKind[] = [];
+  for (let pass = 0; pass < 3; pass++) {
+    const batch = [...DOODLE_KINDS];
+    for (let i = batch.length - 1; i > 0; i--) {
+      const j = Math.floor(rand() * (i + 1));
+      [batch[i], batch[j]] = [batch[j], batch[i]];
+    }
+    deck.push(...batch);
+  }
+
   const stars: DoodleStar[] = [];
   let idx = 0;
 
@@ -125,7 +155,7 @@ function generateDoodleStars(): DoodleStar[] {
 
       stars.push({
         id: idx,
-        kind: DOODLE_KINDS[(idx + Math.floor(rand() * DOODLE_KINDS.length)) % DOODLE_KINDS.length],
+        kind: deck[idx % deck.length],
         x: Number(x.toFixed(2)),
         y: Number(y.toFixed(2)),
         size: Math.round(15 + rand() * 8), // 15px - 23px (~20% larger starry doodles)
@@ -284,6 +314,79 @@ const DoodleGlyph: React.FC<{ kind: DoodleKind }> = ({ kind }) => {
           <ellipse cx="12" cy="6.5" rx="6.5" ry="2.5" />
           <path d="M5.5 6.5v11c0 1.4 2.9 2.5 6.5 2.5s6.5-1.1 6.5-2.5v-11" />
           <path d="M5.5 12c0 1.4 2.9 2.5 6.5 2.5s6.5-1.1 6.5-2.5" />
+        </>
+      );
+    case 'car':
+      return (
+        <>
+          <path d="M3.5 14.5h17v-2a2 2 0 0 0-1.4-1.9l-2.2-.7-1.9-2.5a2 2 0 0 0-1.6-.8H9.2a2 2 0 0 0-1.6.9l-1.8 2.4-1.3.4a1.6 1.6 0 0 0-1 1.5v2.7z" />
+          <path d="M7.2 10h9.4" />
+          <circle cx="7.5" cy="16.2" r="1.8" />
+          <circle cx="16.5" cy="16.2" r="1.8" />
+        </>
+      );
+    case 'plane':
+      return (
+        <path d="M21 15v-2l-7-4V4.5a1.5 1.5 0 0 0-3 0V9l-7 4v2l7-2v4.5l-2.5 1.8V21l4-1.2L16.5 21v-1.7L14 17.5V13l7 2z" />
+      );
+    case 'starwars':
+      // Iconic TIE Fighter silhouette
+      return (
+        <>
+          <circle cx="12" cy="12" r="3.1" />
+          <circle cx="12" cy="12" r="1" />
+          <path d="M6.5 12H8.9M15.1 12h2.4" />
+          <path d="M6.5 4.2L3.8 8.3v7.4l2.7 4.1V4.2z" />
+          <path d="M17.5 4.2l2.7 4.1v7.4l-2.7 4.1V4.2z" />
+        </>
+      );
+    case 'startrek':
+      // Iconic USS Enterprise top-down silhouette
+      return (
+        <>
+          <circle cx="12" cy="7.5" r="4.5" />
+          <circle cx="12" cy="7.5" r="1" />
+          <path d="M12 12v5.6" />
+          <path d="M12 15.8L6.5 14.2M12 15.8l5.5-1.6" />
+          <path d="M6.5 11.4v9.2M17.5 11.4v9.2" />
+        </>
+      );
+    case 'cake':
+      return (
+        <>
+          <path d="M12 3.4c.8 1 .8 2 0 2.7-.8-.7-.8-1.7 0-2.7z" />
+          <path d="M12 6.5V9.5" />
+          <rect x="4.5" y="9.5" width="15" height="9.5" rx="2" />
+          <path d="M4.5 13.8c1.5 1.1 3 1.1 4.5 0s3-1.1 4.5 0 3 1.1 4.5 0 1.5-.4 1.5-.4" />
+          <path d="M3 19h18" />
+        </>
+      );
+    case 'drumstick':
+      return (
+        <>
+          <path d="M11.2 12.8c-1.4-1.4-1.3-4.3.7-6.3 2.1-2.1 5.2-2.2 6.9-.5s1.6 4.8-.5 6.9c-2 2-4.9 2.1-6.3.7z" />
+          <path d="M11 13l-4.2 4.2" />
+          <circle cx="5.4" cy="17" r="1.4" />
+          <circle cx="7.2" cy="18.8" r="1.4" />
+          <path d="M14.8 7.5a2 2 0 0 1 2.2 2" />
+        </>
+      );
+    case 'bread':
+      return (
+        <>
+          <path d="M6.5 11.4C4.6 11.1 3.8 9.2 4.5 7.4 5.2 5.6 7.4 4.8 12 4.8s6.8.8 7.5 2.6c.7 1.8-.1 3.7-2 4V18a1.8 1.8 0 0 1-1.8 1.8H8.3A1.8 1.8 0 0 1 6.5 18v-6.6z" />
+          <rect x="10.2" y="11.2" width="3.6" height="3.2" rx="0.6" />
+        </>
+      );
+    case 'like':
+      return (
+        <path d="M12 20.2s-7.2-4.6-8.6-8.7C2.3 8.3 4.3 5.2 7.5 5.2c1.9 0 3.5 1 4.5 2.5 1-1.5 2.6-2.5 4.5-2.5 3.2 0 5.2 3.1 4.1 6.3-1.4 4.1-8.6 8.7-8.6 8.7z" />
+      );
+    case 'thumbsUp':
+      return (
+        <>
+          <path d="M7 11v8.5H4.5a1 1 0 0 1-1-1V12a1 1 0 0 1 1-1H7z" />
+          <path d="M7 11l3.2-6.2a1.7 1.7 0 0 1 3.1.9L12.6 10h5.2a2 2 0 0 1 1.9 2.5l-1.3 5.2a2 2 0 0 1-1.9 1.5H7" />
         </>
       );
   }
