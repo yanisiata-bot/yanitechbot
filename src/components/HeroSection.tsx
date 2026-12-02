@@ -222,9 +222,10 @@ export const HeroSection: React.FC = () => {
               {/* Bento Card 1: Visual & UGC Studio + Brand Crest Hook */}
               <a
                 href="#layanan"
+                data-yt-card="true"
                 onMouseEnter={() => setGlowTheme('violet')}
                 onMouseLeave={() => setGlowTheme('default')}
-                className="group sm:col-span-2 rounded-editorial bg-gradient-to-br from-[#191D3D]/80 via-[#151D3A]/78 to-[#221A36]/80 backdrop-blur-md border border-[#9B5CFF]/35 hover:border-[#E87A2B]/70 p-5 sm:p-6 shadow-yt-violet transition-all duration-300 relative overflow-hidden"
+                className="group sm:col-span-2 rounded-editorial bg-gradient-to-br from-[#191D3D]/60 via-[#151D3A]/55 to-[#221A36]/60 border border-[#9B5CFF]/35 hover:border-[#E87A2B]/70 p-5 sm:p-6 shadow-yt-violet transition-all duration-300 relative overflow-hidden"
               >
                 <div
                   aria-hidden="true"
@@ -274,9 +275,10 @@ export const HeroSection: React.FC = () => {
               {/* Bento Card 2: 24/7 WA & Telegram CS Bot */}
               <a
                 href="#sandbox"
+                data-yt-card="true"
                 onMouseEnter={() => setGlowTheme('neon')}
                 onMouseLeave={() => setGlowTheme('default')}
-                className="group rounded-editorial bg-[#162038]/80 backdrop-blur-md border border-[#9E9E9E]/20 hover:border-[#00D4FF]/60 p-5 shadow-yt-card transition-all duration-300 flex flex-col justify-between"
+                className="group rounded-editorial bg-[#162038]/60 border border-[#9E9E9E]/20 hover:border-[#00D4FF]/60 p-5 shadow-yt-card transition-all duration-300 flex flex-col justify-between"
               >
                 <div>
                   <div className="flex items-center justify-between gap-2">
@@ -307,9 +309,10 @@ export const HeroSection: React.FC = () => {
               {/* Bento Card 3: Fast Web & Mobile Apps */}
               <a
                 href="#portofolio"
+                data-yt-card="true"
                 onMouseEnter={() => setGlowTheme('copper')}
                 onMouseLeave={() => setGlowTheme('default')}
-                className="group rounded-editorial bg-gradient-to-br from-[#162038]/80 to-[#1D243C]/80 backdrop-blur-md border border-[#B87333]/40 hover:border-[#E87A2B] p-5 shadow-yt-card transition-all duration-300 flex flex-col justify-between"
+                className="group rounded-editorial bg-gradient-to-br from-[#162038]/60 to-[#1D243C]/60 border border-[#B87333]/40 hover:border-[#E87A2B] p-5 shadow-yt-card transition-all duration-300 flex flex-col justify-between"
               >
                 <div>
                   <div className="flex items-center justify-between gap-2">

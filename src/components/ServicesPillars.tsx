@@ -132,7 +132,10 @@ export const ServicesPillars: React.FC = () => {
 
         {/* Active Pillar Context Banner */}
         {activePillarMeta && (
-          <div className="mb-8 rounded-editorial bg-gradient-to-r from-[#162038]/90 via-[#191E3E]/85 to-[#162038]/90 border border-[#9B5CFF]/35 p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div
+            data-yt-card="true"
+            className="mb-8 rounded-editorial bg-gradient-to-r from-[#162038]/60 via-[#191E3E]/60 to-[#162038]/60 border border-[#9B5CFF]/35 p-5 flex flex-col md:flex-row md:items-center justify-between gap-4"
+          >
             <div>
               <p className={`text-xs font-mono uppercase tracking-[0.12em] ${PILLAR_ACCENT[activePillarMeta.id].code}`}>
                 Pilar {activePillarMeta.number} — {activePillarMeta.label}
@@ -159,6 +162,7 @@ export const ServicesPillars: React.FC = () => {
             return (
               <article
                 key={service.id}
+                data-yt-card="true"
                 onClick={() => setSelectedService(service)}
                 onKeyDown={(e) => {
                   if (e.key === 'Enter' || e.key === ' ') {
@@ -169,7 +173,7 @@ export const ServicesPillars: React.FC = () => {
                 tabIndex={0}
                 role="button"
                 aria-label={`Lihat detail layanan ${service.title}`}
-                className="group cursor-pointer rounded-editorial bg-[#162038]/85 border border-[#9E9E9E]/20 hover:border-[#9B5CFF]/65 hover:-translate-y-0.5 p-6 flex flex-col transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00D4FF]"
+                className="group cursor-pointer rounded-editorial bg-[#162038]/60 border border-[#9E9E9E]/20 hover:border-[#9B5CFF]/65 hover:-translate-y-0.5 p-6 flex flex-col transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00D4FF]"
               >
                 <div className="flex items-center justify-between gap-2 mb-4">
                   <span className={`font-mono text-xs font-semibold tracking-wider ${accent.code}`}>

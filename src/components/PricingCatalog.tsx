@@ -76,7 +76,10 @@ export const PricingCatalog: React.FC = () => {
         </div>
 
         {/* Tier Info Strip */}
-        <div className="mb-8 rounded-editorial bg-[#162038]/65 border border-[#9E9E9E]/20 px-5 py-3.5 flex flex-wrap items-center justify-between gap-3 text-sm">
+        <div
+          data-yt-card="true"
+          className="mb-8 rounded-editorial bg-[#162038]/55 border border-[#9E9E9E]/20 px-5 py-3.5 flex flex-wrap items-center justify-between gap-3 text-sm"
+        >
           <div className="flex items-center gap-2.5 text-slate-200">
             <Sparkles className="w-4 h-4 text-[#00D4FF] shrink-0" />
             {activeTab === 'hemat' ? (
@@ -105,12 +108,13 @@ export const PricingCatalog: React.FC = () => {
           {packages.map((pkg) => (
             <article
               key={pkg.id}
+              data-yt-card="true"
               className={`rounded-editorial p-6 sm:p-7 flex flex-col transition-all duration-200 ${
                 pkg.flagship
-                  ? 'bg-gradient-to-b from-[#231C3F] via-[#192040] to-[#131B36] border-2 border-[#E87A2B] shadow-yt-copper'
+                  ? 'bg-gradient-to-b from-[#231C3F]/65 via-[#192040]/60 to-[#131B36]/65 border-2 border-[#E87A2B] shadow-yt-copper'
                   : pkg.highlighted
-                    ? 'bg-gradient-to-b from-[#1B1F42] to-[#151E38] border-2 border-[#9B5CFF] shadow-yt-violet'
-                    : 'bg-[#162038]/85 border border-[#9E9E9E]/20 hover:border-[#9B5CFF]/55'
+                    ? 'bg-gradient-to-b from-[#1B1F42]/65 to-[#151E38]/60 border-2 border-[#9B5CFF] shadow-yt-violet'
+                    : 'bg-[#162038]/60 border border-[#9E9E9E]/20 hover:border-[#9B5CFF]/55'
               }`}
             >
               {/* Top Badges */}

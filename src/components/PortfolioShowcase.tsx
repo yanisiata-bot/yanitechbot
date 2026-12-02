@@ -319,7 +319,8 @@ export const PortfolioShowcase: React.FC = () => {
           {filtered.map((project) => (
             <article
               key={project.id}
-              className="group rounded-editorial bg-[#162038]/85 border border-[#9E9E9E]/20 hover:border-[#00D4FF]/60 p-5 sm:p-6 flex flex-col transition-all duration-200 shadow-yt-card"
+              data-yt-card="true"
+              className="group rounded-editorial bg-[#162038]/60 border border-[#9E9E9E]/20 hover:border-[#00D4FF]/60 p-5 sm:p-6 flex flex-col transition-all duration-200 shadow-yt-card"
             >
               <ProjectVisualCanvas type={project.visualType} />
 

@@ -317,14 +317,47 @@ export const TechDoodleStarfield: React.FC = () => {
     const MICRO_RADIUS = 175;
     const LERP_IN = 0.22;
     const LERP_OUT = 0.1;
+    const CARD_SELECTOR = '[data-yt-card], main article, main aside, [role="dialog"]';
+
+    let cardRects: { left: number; right: number; top: number; bottom: number }[] = [];
+    let lastRectScan = 0;
+
+    const refreshCardRects = (force = false) => {
+      const now = performance.now();
+      if (!force && now - lastRectScan < 100) return;
+      lastRectScan = now;
+      const vh = window.innerHeight;
+      const vw = window.innerWidth;
+      const nodes = document.querySelectorAll(CARD_SELECTOR);
+      const next: { left: number; right: number; top: number; bottom: number }[] = [];
+      for (let i = 0; i < nodes.length; i++) {
+        const r = nodes[i].getBoundingClientRect();
+        if (r.width <= 0 || r.height <= 0) continue;
+        if (r.bottom < 0 || r.top > vh || r.right < 0 || r.left > vw) continue;
+        next.push({ left: r.left, right: r.right, top: r.top, bottom: r.bottom });
+      }
+      cardRects = next;
+    };
+
+    const isInsideAnyCard = (x: number, y: number): boolean => {
+      for (let i = 0; i < cardRects.length; i++) {
+        const r = cardRects[i];
+        if (x >= r.left && x <= r.right && y >= r.top && y <= r.bottom) {
+          return true;
+        }
+      }
+      return false;
+    };
 
     const tick = () => {
       const vw = window.innerWidth;
       const vh = window.innerHeight;
+      refreshCardRects();
       let stillAnimating = false;
 
-      // Soft starlight lantern aura following cursor
-      const targetAura = pointerInView ? 1 : 0;
+      // Soft starlight lantern aura following cursor (fades out when cursor is inside a card)
+      const cursorInCard = pointerInView && isInsideAnyCard(mouseX, mouseY);
+      const targetAura = pointerInView && !cursorInCard ? 1 : 0;
       auraOpacity += (targetAura - auraOpacity) * 0.14;
       if (Math.abs(targetAura - auraOpacity) > 0.005) stillAnimating = true;
       if (cursorAuraRef.current) {
@@ -344,10 +377,13 @@ export const TechDoodleStarfield: React.FC = () => {
         if (pointerInView) {
           const sx = (star.x / 100) * vw;
           const sy = (star.y / 100) * vh;
-          const dist = Math.hypot(mouseX - sx, mouseY - sy);
-          if (dist < DOODLE_RADIUS) {
-            const norm = 1 - dist / DOODLE_RADIUS;
-            target = norm * norm;
+          // Icons inside cards remain visible through the glass surface, but never glow/flare
+          if (!isInsideAnyCard(sx, sy)) {
+            const dist = Math.hypot(mouseX - sx, mouseY - sy);
+            if (dist < DOODLE_RADIUS) {
+              const norm = 1 - dist / DOODLE_RADIUS;
+              target = norm * norm;
+            }
           }
         }
 
@@ -405,10 +441,12 @@ export const TechDoodleStarfield: React.FC = () => {
         if (pointerInView) {
           const sx = (dot.x / 100) * vw;
           const sy = (dot.y / 100) * vh;
-          const dist = Math.hypot(mouseX - sx, mouseY - sy);
-          if (dist < MICRO_RADIUS) {
-            const norm = 1 - dist / MICRO_RADIUS;
-            target = norm * norm;
+          if (!isInsideAnyCard(sx, sy)) {
+            const dist = Math.hypot(mouseX - sx, mouseY - sy);
+            if (dist < MICRO_RADIUS) {
+              const norm = 1 - dist / MICRO_RADIUS;
+              target = norm * norm;
+            }
           }
         }
 
@@ -462,12 +500,22 @@ export const TechDoodleStarfield: React.FC = () => {
       scheduleTick();
     };
 
+    const handleViewportShift = () => {
+      refreshCardRects(true);
+      if (pointerInView) scheduleTick();
+    };
+
+    refreshCardRects(true);
     window.addEventListener('pointermove', handlePointerMove, { passive: true });
+    window.addEventListener('scroll', handleViewportShift, { passive: true });
+    window.addEventListener('resize', handleViewportShift, { passive: true });
     document.addEventListener('mouseleave', handlePointerLeave);
     window.addEventListener('blur', handlePointerLeave);
 
     return () => {
       window.removeEventListener('pointermove', handlePointerMove);
+      window.removeEventListener('scroll', handleViewportShift);
+      window.removeEventListener('resize', handleViewportShift);
       document.removeEventListener('mouseleave', handlePointerLeave);
       window.removeEventListener('blur', handlePointerLeave);
       if (rafId !== null) window.cancelAnimationFrame(rafId);

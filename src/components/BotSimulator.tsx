@@ -285,9 +285,12 @@ export const BotSimulator: React.FC = () => {
   const isWA = platform === 'whatsapp';
 
   return (
-    <div className="rounded-editorial bg-[#162038] border border-[#9E9E9E]/25 shadow-yt-card overflow-hidden flex flex-col h-full">
+    <div
+      data-yt-card="true"
+      className="rounded-editorial bg-[#162038]/60 border border-[#9E9E9E]/25 shadow-yt-card overflow-hidden flex flex-col h-full"
+    >
       {/* Top Bar: Title + Platform Switcher */}
-      <div className="p-4 sm:p-5 bg-[#111A36] border-b border-[#9E9E9E]/20 flex flex-wrap items-center justify-between gap-3">
+      <div className="p-4 sm:p-5 bg-[#111A36]/65 border-b border-[#9E9E9E]/20 flex flex-wrap items-center justify-between gap-3">
         <div>
           <span className="font-mono text-[0.7rem] uppercase tracking-[0.12em] text-[#00D4FF]">
             Interactive Demo 01
@@ -384,7 +387,7 @@ export const BotSimulator: React.FC = () => {
       <div
         ref={scrollRef}
         className={`flex-1 min-h-[380px] max-h-[560px] overflow-y-auto p-4 space-y-3 transition-colors duration-200 ${
-          isWA ? 'bg-[#0B141A]' : 'bg-[#0E1621]'
+          isWA ? 'bg-[#0B141A]/75' : 'bg-[#0E1621]/75'
         }`}
       >
         {messages.map((msg) => {

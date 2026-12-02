@@ -148,10 +148,11 @@ export const PriceCalculator: React.FC = () => {
   return (
     <div
       id="price-calculator"
-      className="rounded-editorial bg-[#162038] border border-[#9E9E9E]/25 shadow-yt-card overflow-hidden flex flex-col h-full"
+      data-yt-card="true"
+      className="rounded-editorial bg-[#162038]/60 border border-[#9E9E9E]/25 shadow-yt-card overflow-hidden flex flex-col h-full"
     >
       {/* Header */}
-      <div className="p-4 sm:p-5 bg-[#111A36] border-b border-[#9E9E9E]/20 flex items-center justify-between gap-3">
+      <div className="p-4 sm:p-5 bg-[#111A36]/65 border-b border-[#9E9E9E]/20 flex items-center justify-between gap-3">
         <div>
           <span className="font-mono text-[0.7rem] uppercase tracking-[0.12em] text-[#E3A466]">
             Interactive Demo 02
@@ -465,7 +466,7 @@ export const PriceCalculator: React.FC = () => {
       </div>
 
       {/* Real-time Output Footer */}
-      <div className="p-4 sm:p-5 bg-[#0A1128] border-t border-[#00D4FF]/30">
+      <div className="p-4 sm:p-5 bg-[#0A1128]/65 border-t border-[#00D4FF]/30">
         <div className="flex flex-wrap items-end justify-between gap-3 mb-3">
           <div>
             <p className="text-[0.72rem] font-head font-semibold uppercase tracking-[0.12em] text-[#9E9E9E]">

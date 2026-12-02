@@ -12,8 +12,9 @@ export const TransparencyBanner: React.FC<TransparencyBannerProps> = ({
 }) => {
   return (
     <aside
+      data-yt-card="true"
       aria-label="Catatan Transparansi Layanan dan Pihak Ketiga"
-      className={`rounded-editorial bg-gradient-to-r from-[#162038]/85 via-[#181D3D]/80 to-[#162038]/85 border border-[#9B5CFF]/35 shadow-yt-card ${
+      className={`rounded-editorial bg-gradient-to-r from-[#162038]/60 via-[#181D3D]/60 to-[#162038]/60 border border-[#9B5CFF]/35 shadow-yt-card ${
         compact ? 'p-4 sm:p-5' : 'p-5 sm:p-7'
       } ${className}`}
     >
