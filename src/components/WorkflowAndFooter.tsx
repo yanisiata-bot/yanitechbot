@@ -11,7 +11,7 @@ export const WorkflowAndFooter: React.FC = () => {
       <section
         id="alur-kerja"
         aria-labelledby="alur-heading"
-        className="py-20 lg:py-28 bg-[#0D1631] border-t border-[#9E9E9E]/15"
+        className="py-20 lg:py-28 bg-[#0D1631]/65 border-t border-[#9E9E9E]/15"
       >
         <div className="max-w-[1280px] mx-auto px-4 sm:px-8 lg:px-12">
           <div className="max-w-3xl">
@@ -81,7 +81,7 @@ export const WorkflowAndFooter: React.FC = () => {
       </section>
 
       {/* NATIVE FAQ ACCORDION (BLUEPRINT.md Zero-JS <details> pattern) */}
-      <section aria-labelledby="faq-heading" className="py-16 lg:py-24 bg-[#0A1128]">
+      <section aria-labelledby="faq-heading" className="py-16 lg:py-24 bg-[#0A1128]/55">
         <div className="max-w-[1280px] mx-auto px-4 sm:px-8 lg:px-12 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
           <div className="lg:col-span-4">
             <p className="yt-eyebrow mb-4">FAQ</p>
@@ -118,7 +118,7 @@ export const WorkflowAndFooter: React.FC = () => {
       <section
         id="kontak"
         aria-labelledby="cta-heading"
-        className="py-20 lg:py-24 bg-gradient-to-br from-[#171B3D] via-[#141E3A] to-[#0A1128] border-t border-[#9B5CFF]/25"
+        className="py-20 lg:py-24 bg-gradient-to-br from-[#171B3D]/75 via-[#141E3A]/70 to-[#0A1128]/70 border-t border-[#9B5CFF]/25"
       >
         <div className="max-w-[1280px] mx-auto px-4 sm:px-8 lg:px-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
           <div className="lg:col-span-8">
@@ -183,7 +183,7 @@ export const WorkflowAndFooter: React.FC = () => {
       </section>
 
       {/* GLOBAL FOOTER (4-col asymmetric BLUEPRINT.md grid) */}
-      <footer className="bg-[#060B1A] border-t border-[#9E9E9E]/15 pt-14 pb-8 text-sm text-slate-300">
+      <footer className="bg-[#060B1A]/80 border-t border-[#9E9E9E]/15 pt-14 pb-8 text-sm text-slate-300">
         <div className="max-w-[1280px] mx-auto px-4 sm:px-8 lg:px-12">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10 pb-12">
             {/* Brand Column */}

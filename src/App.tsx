@@ -8,6 +8,7 @@ import { InstagramShowcase } from './components/InstagramShowcase';
 import { PortfolioShowcase } from './components/PortfolioShowcase';
 import { WorkflowAndFooter } from './components/WorkflowAndFooter';
 import { ContactModal } from './components/ContactModal';
+import { TechDoodleStarfield } from './components/TechDoodleStarfield';
 
 export const App: React.FC = () => {
   const [contactOpen, setContactOpen] = useState(false);
@@ -19,9 +20,10 @@ export const App: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#0A1128] text-slate-100">
+    <div className="relative min-h-screen bg-[#0A1128] text-slate-100">
+      <TechDoodleStarfield />
       <Navbar onOpenContact={handleOpenContact} />
-      <main id="main">
+      <main id="main" className="relative z-[2]">
         <HeroSection />
         <ServicesPillars />
         <LiveSandbox />

@@ -15,7 +15,7 @@ export const PricingCatalog: React.FC = () => {
     <section
       id="paket"
       aria-labelledby="paket-heading"
-      className="py-20 lg:py-28 bg-[#0D1631] border-y border-[#9E9E9E]/15"
+      className="py-20 lg:py-28 bg-[#0D1631]/65 border-y border-[#9E9E9E]/15"
     >
       <div className="max-w-[1280px] mx-auto px-4 sm:px-8 lg:px-12">
         {/* Header + Mode Switcher */}

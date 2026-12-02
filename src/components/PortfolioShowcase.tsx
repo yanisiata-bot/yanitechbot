@@ -274,7 +274,7 @@ export const PortfolioShowcase: React.FC = () => {
     <section
       id="portofolio"
       aria-labelledby="portofolio-heading"
-      className="py-20 lg:py-28 bg-[#0A1128]"
+      className="py-20 lg:py-28 bg-[#0A1128]/55"
     >
       <div className="max-w-[1280px] mx-auto px-4 sm:px-8 lg:px-12">
         {/* Header */}
