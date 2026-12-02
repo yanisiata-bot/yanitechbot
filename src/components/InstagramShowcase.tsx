@@ -108,7 +108,7 @@ export const InstagramShowcase: React.FC = () => {
     <section
       id="karya-ig"
       aria-labelledby="ig-showcase-heading"
-      className="relative py-20 lg:py-28 bg-[#070D20]/70 border-t border-[#9B5CFF]/20 overflow-hidden"
+      className="relative py-20 lg:py-28 bg-[#070D20]/60 border-t border-[#9B5CFF]/20 overflow-hidden"
     >
       {/* Subtle Ambient Aura Behind 3D Deck */}
       <div

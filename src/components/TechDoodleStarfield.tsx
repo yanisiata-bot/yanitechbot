@@ -108,15 +108,15 @@ function createRng(seed: number) {
 
 function generateDoodleStars(): DoodleStar[] {
   const rand = createRng(20261202);
-  const cols = 8;
-  const rows = 6;
+  const cols = 9;
+  const rows = 7;
   const stars: DoodleStar[] = [];
   let idx = 0;
 
   for (let r = 0; r < rows; r++) {
     for (let c = 0; c < cols; c++) {
       // Skip a few cells slightly for a more organic starry cluster feel
-      if (rand() < 0.08) continue;
+      if (rand() < 0.07) continue;
 
       const cellW = 100 / cols;
       const cellH = 100 / rows;
@@ -128,13 +128,13 @@ function generateDoodleStars(): DoodleStar[] {
         kind: DOODLE_KINDS[(idx + Math.floor(rand() * DOODLE_KINDS.length)) % DOODLE_KINDS.length],
         x: Number(x.toFixed(2)),
         y: Number(y.toFixed(2)),
-        size: Math.round(12 + rand() * 7), // 12px - 19px small starry doodles
+        size: Math.round(15 + rand() * 8), // 15px - 23px (~20% larger starry doodles)
         rotate: Math.round(-22 + rand() * 44),
-        baseOpacity: Number((0.15 + rand() * 0.14).toFixed(2)),
+        baseOpacity: Number((0.26 + rand() * 0.16).toFixed(2)),
         twinkleDuration: Number((4.2 + rand() * 5.2).toFixed(2)),
         twinkleDelay: Number((rand() * 6).toFixed(2)),
         tone: TONES[Math.floor(rand() * TONES.length)],
-        hideOnMobile: idx % 5 === 1 || idx % 5 === 3,
+        hideOnMobile: idx % 4 === 1,
       });
       idx++;
     }
@@ -147,13 +147,13 @@ function generateMicroStars(): MicroStar[] {
   const rand = createRng(99173);
   const dots: MicroStar[] = [];
 
-  for (let i = 0; i < 40; i++) {
+  for (let i = 0; i < 54; i++) {
     dots.push({
       id: i,
       x: Number((2 + rand() * 96).toFixed(2)),
       y: Number((2 + rand() * 96).toFixed(2)),
-      size: i % 4 === 0 ? 5 : Number((2 + rand() * 2.2).toFixed(1)),
-      baseOpacity: Number((0.18 + rand() * 0.24).toFixed(2)),
+      size: i % 4 === 0 ? 6 : Number((2.2 + rand() * 2.4).toFixed(1)),
+      baseOpacity: Number((0.28 + rand() * 0.24).toFixed(2)),
       twinkleDuration: Number((3.4 + rand() * 5.6).toFixed(2)),
       twinkleDelay: Number((rand() * 5.5).toFixed(2)),
       tone: TONES[Math.floor(rand() * TONES.length)],
@@ -561,7 +561,7 @@ export const TechDoodleStarfield: React.FC = () => {
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"
-              strokeWidth="1.55"
+              strokeWidth="1.7"
               strokeLinecap="round"
               strokeLinejoin="round"
               className="relative w-full h-full"

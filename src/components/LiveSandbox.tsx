@@ -8,7 +8,7 @@ export const LiveSandbox: React.FC = () => {
     <section
       id="sandbox"
       aria-labelledby="sandbox-heading"
-      className="py-20 lg:py-28 bg-[#0A1128]/55 relative"
+      className="py-20 lg:py-28 bg-[#0A1128]/45 relative"
     >
       <div className="max-w-[1280px] mx-auto px-4 sm:px-8 lg:px-12">
         {/* Editorial 12-col Heading */}
