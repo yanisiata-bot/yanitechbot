@@ -35,7 +35,7 @@ export const TransparencyBanner: React.FC<TransparencyBannerProps> = ({
           </span>
           <div>
             <h3 className="font-head font-bold text-sm sm:text-[0.95rem] text-white">
-              Harga Murni Jasa, Nggak Ada Biaya Ngumpet
+              Harga yang Murni Jasa, Nggak Ada Biaya Ngumpet
             </h3>
             <p className="mt-1 text-xs sm:text-[0.86rem] text-slate-300 leading-relaxed">
               Semua angka di atas itu{' '}

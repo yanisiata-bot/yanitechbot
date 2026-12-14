@@ -23,7 +23,7 @@ export const PricingCatalog: React.FC = () => {
           <div className="lg:col-span-7">
             <p className="yt-eyebrow mb-4">Paket &amp; Harga</p>
             <h2 id="paket-heading" className="yt-h2 text-white">
-              Harga jelas di depan. Mulai Rp 300rb sampai Full Custom.
+              Harga yang jelas di depan. Mulai dari Rp 300rb sampai Full Custom.
             </h2>
             <p className="mt-4 text-slate-300 text-[1.02rem] leading-relaxed max-w-[42em]">
               Mau mulai kecil dulu lewat <strong className="text-white">Paket Hemat UMKM</strong>{' '}
