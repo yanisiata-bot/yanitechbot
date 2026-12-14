@@ -91,7 +91,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenContact }) => {
               onClick={() => onOpenContact()}
               className="group inline-flex items-center gap-2 h-[42px] px-5 rounded-full bg-gradient-to-r from-[#B87333] via-[#D47A2C] to-[#E87A2B] hover:brightness-110 text-white font-head font-semibold text-[0.9rem] shadow-yt-copper transition-all"
             >
-              Konsultasi Gratis
+              Ngobrol Gratis
               <ArrowRight className="w-4 h-4 yt-arrow" />
             </button>
           </nav>
@@ -106,7 +106,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenContact }) => {
               }}
               className="hidden sm:inline-flex items-center gap-1.5 h-10 px-4 rounded-full bg-[#B87333] hover:bg-[#CC823E] text-white font-head font-semibold text-sm transition-colors"
             >
-              Konsultasi
+              Ngobrol
             </button>
             <button
               type="button"
@@ -172,7 +172,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenContact }) => {
             }}
             className="group w-full inline-flex items-center justify-center gap-2 h-12 rounded-full bg-gradient-to-r from-[#B87333] via-[#D47A2C] to-[#E87A2B] hover:brightness-110 text-white font-head font-semibold text-base shadow-yt-copper transition-all"
           >
-            Konsultasi Gratis
+            Ngobrol Gratis
             <ArrowRight className="w-4 h-4 yt-arrow" />
           </button>
         </nav>

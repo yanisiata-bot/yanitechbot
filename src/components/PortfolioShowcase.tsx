@@ -280,9 +280,9 @@ export const PortfolioShowcase: React.FC = () => {
         {/* Header */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-end mb-10">
           <div className="lg:col-span-7">
-            <p className="yt-eyebrow mb-4">Portofolio &amp; System Showcase</p>
+            <p className="yt-eyebrow mb-4">Portofolio &amp; Real Cases</p>
             <h2 id="portofolio-heading" className="yt-h2 text-white">
-              Project &amp; sistem yang beneran kepake buat naikin jualan.
+              Bukan cuma keren di layar — tapi beneran nyambungin buyer ke order.
             </h2>
           </div>
           <div className="lg:col-span-5 flex lg:justify-end">
@@ -422,7 +422,7 @@ export const PortfolioShowcase: React.FC = () => {
             <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-6">
               <div>
                 <h4 className="font-head font-bold text-sm uppercase tracking-wider text-[#9E9E9E] mb-2">
-                  Titik Awal / Tantangan
+                  Masalah Awal di Lapangan
                 </h4>
                 <p className="text-sm text-slate-300 leading-relaxed">
                   {selectedProject.problem}
@@ -430,7 +430,7 @@ export const PortfolioShowcase: React.FC = () => {
               </div>
               <div>
                 <h4 className="font-head font-bold text-sm uppercase tracking-wider text-[#00D4FF] mb-2">
-                  Yang Dibangun YaniTech
+                  Cara YaniTech Beresin
                 </h4>
                 <ul className="space-y-2 text-sm text-slate-200">
                   {selectedProject.solution.map((s) => (
@@ -456,13 +456,13 @@ export const PortfolioShowcase: React.FC = () => {
               </div>
               <a
                 href={buildWhatsAppUrl(
-                  `Halo YaniTech, saya melihat showcase *${selectedProject.title}* di website dan tertarik membuat proyek serupa untuk bisnis saya.`
+                  `Halo YaniTech, saya habis lihat showcase *${selectedProject.title}* di website dan tertarik bikin yang mirip buat bisnis saya.`
                 )}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="group inline-flex items-center gap-2 min-h-[44px] px-5 rounded-full bg-[#B87333] hover:bg-[#CC823E] text-white font-head font-semibold text-sm shadow-yt-copper transition-colors"
               >
-                Bangun Proyek Serupa
+                Bikin yang Mirip Buat Brandmu
                 <ArrowRight className="w-4 h-4 yt-arrow" />
               </a>
             </div>

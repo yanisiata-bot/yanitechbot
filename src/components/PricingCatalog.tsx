@@ -21,15 +21,16 @@ export const PricingCatalog: React.FC = () => {
         {/* Header + Mode Switcher */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end mb-10">
           <div className="lg:col-span-7">
-            <p className="yt-eyebrow mb-4">Katalog Paket &amp; Harga</p>
+            <p className="yt-eyebrow mb-4">Paket &amp; Harga</p>
             <h2 id="paket-heading" className="yt-h2 text-white">
-              Harga jelas di depan. Mulai Rp 300rb sampai Full Custom.
+              Harga blak-blakan di depan. Mulai Rp 300rb sampai Full Custom.
             </h2>
             <p className="mt-4 text-slate-300 text-[1.02rem] leading-relaxed max-w-[42em]">
-              Mau tes dulu lewat <strong className="text-white">Paket Hemat UMKM</strong> (cukup
-              kirim bahan dari HP), atau langsung gas pakai{' '}
-              <strong className="text-white">Paket Growth, Retainer, &amp; Full Custom</strong>{' '}
-              buat scale up jualanmu.
+              Mau <em>test the waters</em> dulu lewat{' '}
+              <strong className="text-white">Paket Hemat UMKM</strong> (bahan cukup dari HP), atau
+              langsung tancap gas pakai{' '}
+              <strong className="text-white">Paket Growth, Retainer, &amp; Full Custom</strong> biar
+              brand kamu makin konsisten &amp; auto-connected.
             </p>
           </div>
 
@@ -85,13 +86,13 @@ export const PricingCatalog: React.FC = () => {
             {activeTab === 'hemat' ? (
               <span>
                 <strong className="text-white">Paket Hemat &amp; Express (Rp 300rb – Rp 1jt):</strong>{' '}
-                Bahan foto/rekaman/teks dari klien · Pengerjaan kilat <strong className="text-[#00D4FF]">2–4 Hari Kerja</strong>.
+                Foto/rekaman/teks dari kamu · Pengerjaan sat-set <strong className="text-[#00D4FF]">2–4 Hari Kerja</strong>.
               </span>
             ) : (
               <span>
                 <strong className="text-white">Paket Growth, Retainer Bulanan, &amp; Full Custom:</strong>{' '}
-                Tersedia konten bulanan custom, pemeliharaan CS Bot/update rutin, bundle hemat hingga{' '}
-                <strong className="text-[#F2A359]">Rp 1,6 juta</strong>, hingga proyek Full Custom.
+                Bebas atur konten bulanan, maintenance Bot CS rutin, bundle hemat sampai{' '}
+                <strong className="text-[#F2A359]">Rp 1,6 juta</strong>, sampai proyek Full Custom.
               </span>
             )}
           </div>
@@ -99,7 +100,7 @@ export const PricingCatalog: React.FC = () => {
             href="#price-calculator"
             className="text-xs font-head font-semibold text-[#00D4FF] hover:underline shrink-0"
           >
-            Atau hitung custom di Kalkulator →
+            Atau rakit sendiri di Kalkulator →
           </a>
         </div>
 

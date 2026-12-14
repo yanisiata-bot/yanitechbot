@@ -132,25 +132,25 @@ export const InstagramShowcase: React.FC = () => {
             id="ig-showcase-heading"
             className="mt-5 font-head font-extrabold text-[clamp(1.9rem,4vw,3.25rem)] leading-[1.08] tracking-[-0.03em] text-white"
           >
-            KONTEN ASLI YANG BIKIN{' '}
+            KARYA REAL YANG BIKIN AUDIENS{' '}
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#00D4FF] via-[#C49BFF] to-[#F2994A]">
-              ORANG STOP SCROLL.
+              STOP SCROLL &amp; RELATE.
             </span>
           </h2>
 
           <p className="mt-4 text-slate-300 text-sm sm:text-base leading-relaxed">
-            Bukan contoh comotan — mulai dari <strong className="text-white">6 Reels</strong>{' '}
+            Zero contoh comotan — mulai dari <strong className="text-white">6 Reels</strong>{' '}
             <strong className="text-[#00D4FF]">@yanitech</strong> (tembus{' '}
             <strong className="text-[#F2A359]">
-              {TOTAL_SAMPLE_VIEWS.toLocaleString('id-ID')}+ views organik
+              {TOTAL_SAMPLE_VIEWS.toLocaleString('id-ID')}+ organic views
             </strong>
             ), <strong className="text-white">2 Video Iklan &amp; Brand</strong>,{' '}
-            <strong className="text-white">3 karya otomotif</strong>{' '}
+            <strong className="text-white">3 storytelling otomotif</strong>{' '}
             <strong className="text-[#C49BFF]">@rideretro</strong>,{' '}
             <strong className="text-white">2 cerita visual</strong>{' '}
             <strong className="text-[#00D4FF]">@yanisiatawriter</strong>, sampai{' '}
-            <strong className="text-white">3 Carousel edukasi &amp; promo</strong>. Klik play buat
-            nonton langsung 1 klik, atau swipe slide carousel-nya di sini.
+            <strong className="text-white">3 Carousel edukasi &amp; promo</strong>. Langsung klik
+            play 1 tap, atau swipe slide-nya di sini buat ngerasain pacing-nya sendiri.
           </p>
 
           {/* Filter Pills */}

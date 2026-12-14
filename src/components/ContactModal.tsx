@@ -43,10 +43,10 @@ export const ContactModal: React.FC<ContactModalProps> = ({
         <div className="flex items-start justify-between gap-4">
           <div>
             <p className="font-mono text-xs uppercase tracking-[0.12em] text-[#00D4FF]">
-              Ngobrol Gratis · No Ribet
+              Ngobrol Santai · Zero Pressure
             </p>
             <h3 id="contact-modal-title" className="mt-1 font-head font-bold text-2xl text-white">
-              Langsung Chat Aja, Nggak Perlu Isi Form
+              Langsung Chat Aja, Nggak Perlu Isi Form Ribet
             </h3>
           </div>
           <button
@@ -60,8 +60,8 @@ export const ContactModal: React.FC<ContactModalProps> = ({
         </div>
 
         <p className="mt-2.5 text-sm text-slate-300 leading-relaxed">
-          Pilih jalur paling nyaman buatmu — WhatsApp atau Telegram. Ceritain aja kebutuhannya,
-          kita bantu cariin paket yang paling pas sama budget.
+          Pilih jalur paling nyaman buatmu — WhatsApp atau Telegram. Ceritain aja vibe brand &amp;
+          kendala jualanmu, kita bantu cariin racikan paket yang paling masuk akal sama budget.
         </p>
 
         <div className="mt-6 space-y-3">

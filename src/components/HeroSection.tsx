@@ -159,21 +159,23 @@ export const HeroSection: React.FC = () => {
           {/* Left Editorial Column (1-7) */}
           <div className="lg:col-span-7">
             <p className="yt-eyebrow mb-6">
-              Content Studio • AI Automation • Web &amp; Apps
+              Human-First Content • Connected AI • Web &amp; Apps
             </p>
 
             <h1 id="hero-heading" className="yt-h1 text-white">
-              Konten Bikin Stop Scroll.{' '}
+              Konten Bikin Relate &amp; Stop Scroll.{' '}
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#00D4FF] via-[#C49BFF] to-[#F2994A]">
-                Sistem Bikin Auto-Closing 24/7.
+                Sistem Bikin Customer Nyaman Closing 24/7.
               </span>
             </h1>
 
             <p className="mt-6 text-[1.06rem] sm:text-[1.18rem] leading-[1.68] text-slate-300 max-w-[36em]">
-              Produk udah bagus tapi masih sepi? Atau iklan udah jalan, eh chat numpuk malah
-              telat dibales? <strong className="text-white font-semibold">YaniTech</strong>{' '}
-              beresin visual jualan, website, sampai Bot CS WhatsApp &amp; Telegram — biar
-              bisnismu tetap jalan bahkan pas kamu lagi tidur.
+              Produk bagus doang sekarang nggak cukup — orang beli dari brand yang kerasa{' '}
+              <em>manusiawi</em>, ngerti masalah mereka, dan fast-response pas diajak ngobrol.{' '}
+              <strong className="text-white font-semibold">YaniTech</strong> bantuin beresin dari
+              visual yang punya cerita (bukan template kaku), website yang enak diklik, sampai Bot
+              CS WA &amp; Telegram 24/7 — biar <em>customer journey</em> kamu nyambung mulus dari
+              scroll sampai repeat order.
             </p>
 
             {/* Dual CTA — Action-driven & low friction */}
@@ -184,7 +186,7 @@ export const HeroSection: React.FC = () => {
                 onMouseLeave={() => setGlowTheme('default')}
                 className="group inline-flex items-center gap-2.5 min-h-[52px] px-6 rounded-full bg-gradient-to-r from-[#B87333] via-[#D47A2C] to-[#E87A2B] hover:brightness-110 text-white font-head font-semibold text-[0.98rem] shadow-yt-copper transition-all"
               >
-                Coba Demo Bot &amp; Hitung Harga
+                Coba Demo Bot &amp; Hitung Budget
                 <ArrowRight className="w-[18px] h-[18px] yt-arrow" />
               </a>
 
@@ -194,7 +196,7 @@ export const HeroSection: React.FC = () => {
                 onMouseLeave={() => setGlowTheme('default')}
                 className="group inline-flex items-center gap-2.5 min-h-[52px] px-6 rounded-full border border-[#9B5CFF]/45 hover:border-[#00D4FF] bg-[#162038]/75 hover:bg-[#1B2244] text-white font-head font-semibold text-[0.98rem] transition-all"
               >
-                Cek Paket Mulai Rp 300rb
+                Intip Paket Mulai Rp 300rb
                 <ArrowRight className="w-[18px] h-[18px] text-[#C49BFF] group-hover:text-[#00D4FF] yt-arrow" />
               </a>
             </div>
@@ -235,13 +237,13 @@ export const HeroSection: React.FC = () => {
                   <div className="min-w-0">
                     <span className="inline-flex items-center gap-1.5 text-[0.72rem] font-head font-semibold uppercase tracking-[0.1em] text-[#C49BFF] bg-[#9B5CFF]/15 border border-[#9B5CFF]/30 px-2.5 py-1 rounded-full">
                       <Clapperboard className="w-3.5 h-3.5" />
-                      Pilar 01 · YaniTech Studio
+                      Pilar 01 · Story &amp; Visual Studio
                     </span>
                     <h2 className="mt-3 font-head font-bold text-xl text-white">
-                      Visual &amp; UGC Studio
+                      Visual &amp; UGC yang Punya Rasa
                     </h2>
                     <p className="mt-1.5 text-sm text-slate-300 leading-relaxed">
-                      Image Set, Carousel storytelling, Video 9:16 &amp; AI Virtual UGC — beres tanpa ribet syuting.
+                      Image Set, Carousel yang bikin orang nge-save, Video 9:16 &amp; AI UGC — relate buat audiens, tanpa ribet syuting.
                     </p>
                   </div>
                   <div className="shrink-0 w-16 h-16 sm:w-[74px] sm:h-[74px] rounded-xl bg-[#0A1128]/90 border border-[#9B5CFF]/45 group-hover:border-[#E87A2B]/80 p-2 flex items-center justify-center shadow-[0_0_26px_-6px_rgba(155,92,255,0.42)] transition-all">
@@ -294,7 +296,7 @@ export const HeroSection: React.FC = () => {
                     24/7 WA &amp; Telegram CS Bot
                   </h2>
                   <p className="mt-1.5 text-[0.84rem] text-slate-300 leading-relaxed">
-                    Auto-FAQ, katalog produk, catat lead ke Sheets, &amp; eskalasi ke admin.
+                    Nyapa buyer ramah 24/7, share katalog, rekap lead ke Sheets, &amp; mulus oper ke admin.
                   </p>
                 </div>
 
@@ -328,7 +330,7 @@ export const HeroSection: React.FC = () => {
                     Fast Web &amp; Mobile Apps
                   </h2>
                   <p className="mt-1.5 text-[0.84rem] text-slate-300 leading-relaxed">
-                    Landing page konversi, mini-catalog, kalkulator harga, &amp; aplikasi praktis.
+                    Landing page yang naikin trust, mini-catalog, kalkulator harga, &amp; app praktis.
                   </p>
                 </div>
 

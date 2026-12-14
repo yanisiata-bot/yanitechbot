@@ -64,15 +64,15 @@ export const ServicesPillars: React.FC = () => {
         {/* Section Header (12-col editorial split from BLUEPRINT.md) */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-end mb-10 lg:mb-14">
           <div className="lg:col-span-7">
-            <p className="yt-eyebrow mb-4">3 Pilar Utama YaniTech</p>
+            <p className="yt-eyebrow mb-4">3 Pilar Mainan YaniTech</p>
             <h2 id="layanan-heading" className="yt-h2 text-white">
-              Dari konten yang bikin melirik, sampai sistem yang bikin closing.
+              Bikin brand kamu dilirik, dipercaya, dan gampang dibeli.
             </h2>
           </div>
           <div className="lg:col-span-5">
             <p className="text-slate-300 text-[1.02rem] leading-relaxed">
-              Pilih kategori di bawah atau klik kartu mana aja buat intip detail deliverables,
-              lama pengerjaan, &amp; estimasi harganya.
+              Pilih kategori di bawah atau klik kartu mana aja buat intip deliverables, lama
+              pengerjaan, &amp; estimasi budget-nya — no nebak-nebak.
             </p>
           </div>
         </div>
@@ -297,7 +297,7 @@ export const ServicesPillars: React.FC = () => {
 
             <div className="mt-5">
               <p className="font-head font-semibold text-xs uppercase tracking-[0.12em] text-[#9E9E9E] mb-3">
-                Yang Anda Dapatkan
+                Yang Bakal Kamu Dapetin
               </p>
               <ul className="space-y-2.5">
                 {selectedService.highlights.map((h) => (
@@ -320,7 +320,7 @@ export const ServicesPillars: React.FC = () => {
               </div>
               <div>
                 <p className="text-xs font-head uppercase tracking-wider text-[#9E9E9E]">
-                  Estimasi Pengerjaan
+                  Estimasi Beres
                 </p>
                 <p className="mt-1 font-head font-bold text-white inline-flex items-center gap-1.5">
                   <Clock className="w-4 h-4 text-[#00D4FF]" />
@@ -338,13 +338,13 @@ export const ServicesPillars: React.FC = () => {
             <div className="mt-6 flex flex-wrap gap-3">
               <a
                 href={buildWhatsAppUrl(
-                  `Halo YaniTech, saya ingin konsultasi tentang layanan *${selectedService.ctaPackageName}*. Boleh minta detail prosesnya?`
+                  `Halo YaniTech, saya mau ngobrolin layanan *${selectedService.ctaPackageName}*. Boleh minta detail prosesnya?`
                 )}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="group flex-1 inline-flex items-center justify-center gap-2 min-h-[48px] px-5 rounded-full bg-[#B87333] hover:bg-[#CC823E] text-white font-head font-semibold text-sm shadow-yt-copper transition-colors"
               >
-                Tanya Layanan Ini via WhatsApp
+                Ngobrolin Layanan Ini di WA
                 <ArrowRight className="w-4 h-4 yt-arrow" />
               </a>
               <a
@@ -352,7 +352,7 @@ export const ServicesPillars: React.FC = () => {
                 onClick={() => setSelectedService(null)}
                 className="inline-flex items-center justify-center min-h-[48px] px-5 rounded-full border border-[#9E9E9E]/35 hover:border-[#00D4FF] text-slate-200 font-head font-semibold text-sm transition-colors"
               >
-                Simulasi Harga
+                Simulasi Budget
               </a>
             </div>
           </div>

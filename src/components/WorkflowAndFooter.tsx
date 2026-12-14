@@ -15,13 +15,14 @@ export const WorkflowAndFooter: React.FC = () => {
       >
         <div className="max-w-[1280px] mx-auto px-4 sm:px-8 lg:px-12">
           <div className="max-w-3xl">
-            <p className="yt-eyebrow mb-4">Cara Kerjanya</p>
+            <p className="yt-eyebrow mb-4">Cara Mainnya</p>
             <h2 id="alur-heading" className="yt-h2 text-white">
-              4 step simpel. Kirim bahan, santai aja, siap jualan.
+              4 step santai. Kirim bahan, kita racik rasa &amp; sistemnya, langsung gas jualan.
             </h2>
             <p className="mt-4 text-slate-300 text-[1.04rem] leading-relaxed">
-              No meeting muter-muter. AI bantu prosesnya ngebut, tim YaniTech yang jaga rasa
-              visual, alur bot, &amp; hasil akhirnya tetap manusiawi dan tajam.
+              No drama meeting berjam-jam. AI bikin eksekusinya ngebut, tapi <em>human touch</em>{' '}
+              tim YaniTech yang jaga karakter visual, alur bot, &amp; hasil akhirnya biar tetap
+              manusiawi dan nggak terasa kayak robot.
             </p>
           </div>
 
@@ -86,7 +87,7 @@ export const WorkflowAndFooter: React.FC = () => {
           <div className="lg:col-span-4">
             <p className="yt-eyebrow mb-4">FAQ</p>
             <h2 id="faq-heading" className="yt-h2 text-white">
-              Yang paling sering ditanyain.
+              Yang paling sering masuk ke chat kita.
             </h2>
           </div>
 
@@ -122,34 +123,34 @@ export const WorkflowAndFooter: React.FC = () => {
       >
         <div className="max-w-[1280px] mx-auto px-4 sm:px-8 lg:px-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
           <div className="lg:col-span-8">
-            <p className="yt-eyebrow mb-4">Gas Mulai Sekarang</p>
+            <p className="yt-eyebrow mb-4">Yuk Mulai Ngobrol</p>
             <h2
               id="cta-heading"
               className="font-head font-extrabold text-[clamp(2rem,4.8vw,4rem)] leading-[1.05] tracking-[-0.03em] text-white"
             >
-              Siap bikin konten makin nendang &amp; bisnis jalan 24/7?
+              Siap bikin brand kamu lebih relate, dipercaya, &amp; jalan 24/7?
             </h2>
             <p className="mt-5 text-slate-300 text-base sm:text-lg max-w-2xl leading-relaxed">
-              Nggak usah bingung mulai dari paket mana — spill aja kebutuhan konten, bot CS, atau
-              web kamu di chat. Konsultasi awal gratis, no obligation.
+              Santai aja, nggak harus udah tau mau ambil paket mana. Spill dulu cerita &amp; kendala
+              bisnismu di chat — ngobrol awal gratis, no pressure, no hard-selling.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <a
                 href={buildWhatsAppUrl(
-                  'Halo YaniTech, saya mengunjungi website YaniTech dan ingin konsultasi gratis untuk bisnis saya.'
+                  'Halo YaniTech, saya habis lihat website YaniTech dan mau ngobrol santai soal kebutuhan brand saya.'
                 )}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="group inline-flex items-center gap-2.5 min-h-[52px] px-6 rounded-full bg-gradient-to-r from-[#B87333] via-[#D47A2C] to-[#E87A2B] hover:brightness-110 text-white font-head font-semibold text-base shadow-yt-copper transition-all"
               >
                 <MessageCircle className="w-5 h-5" />
-                Konsultasi WhatsApp
+                Chat WhatsApp
                 <ArrowRight className="w-4 h-4 yt-arrow" />
               </a>
 
               <a
                 href={buildTelegramUrl(
-                  'Halo YaniTech, saya ingin konsultasi layanan konten / otomasi AI / website.'
+                  'Halo YaniTech, saya mau ngobrol soal layanan konten / bot CS / website.'
                 )}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -161,7 +162,7 @@ export const WorkflowAndFooter: React.FC = () => {
               </a>
 
               <a
-                href={`mailto:${YANITECH_CONTACT.email}?subject=Konsultasi%20Proyek%20YaniTech`}
+                href={`mailto:${YANITECH_CONTACT.email}?subject=Ngobrol%20Proyek%20YaniTech`}
                 className="group inline-flex items-center gap-2 min-h-[52px] px-6 rounded-full border border-[#9E9E9E]/35 hover:border-white text-slate-200 hover:text-white font-head font-semibold text-base transition-all"
               >
                 <Mail className="w-4 h-4" />
@@ -173,10 +174,10 @@ export const WorkflowAndFooter: React.FC = () => {
           <div className="lg:col-span-4 flex flex-col items-start lg:items-end lg:text-right">
             <YaniTechLogo variant="stacked" />
             <p className="mt-3 font-head font-bold text-base text-white">
-              Konten Bikin Stop Scroll. Sistem Bikin Auto-Closing 24/7.
+              Konten Punya Rasa. Sistem Nyambung 24/7.
             </p>
             <p className="mt-1 text-xs font-mono text-[#00D4FF]">
-              Creative Content Studio &amp; AI Automation Systems
+              Human-First Content Studio &amp; Connected AI Systems
             </p>
           </div>
         </div>
@@ -190,11 +191,11 @@ export const WorkflowAndFooter: React.FC = () => {
             <div className="sm:col-span-2 lg:col-span-4">
               <YaniTechLogo variant="footer" />
               <p className="mt-4 font-head font-semibold text-white text-base max-w-xs">
-                Creative Content Studio &amp; AI Automation Systems.
+                Human-First Content Studio &amp; Connected AI Systems.
               </p>
               <p className="mt-2 text-xs text-[#9E9E9E] leading-relaxed max-w-sm">
-                Bantu bisnismu tampil standout lewat visual yang nendang, dan kerja lebih
-                santai lewat Bot CS resmi, kalkulator harga interaktif, sampai website &amp;
+                Bantuin brand kamu makin relate lewat visual &amp; cerita yang nggak kaku, terus
+                nyambung mulus ke Bot CS resmi, kalkulator harga interaktif, sampai website &amp;
                 aplikasi praktis.
               </p>
             </div>

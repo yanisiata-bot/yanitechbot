@@ -47,15 +47,15 @@ function getWelcomeMessage(platform: Platform): ChatMessage {
     time: getTimeNow(),
     text:
       platform === 'whatsapp'
-        ? 'Halo! Ini Asisten Virtual *YaniTech* (aktif 24/7) 👋\n\nMau cek paket mulai Rp 300rb, intip slot minggu ini, lihat katalog, atau langsung ngobrol sama admin? Klik aja tombol cepat di bawah ya:'
-        : 'Halo! Welcome ke *@YaniTechCS_Bot* 🤖\n\nBot Telegram ini standby 24/7 buat cek harga, katalog, auto-booking ke Google Sheets, sampai sambungin ke admin. Tap tombol di bawah:',
+        ? 'Hai! Kenalin, ini Asisten CS *YaniTech* yang standby 24/7 👋\n\nLagi mau intip paket mulai Rp 300rb, cek slot minggu ini, lihat katalog, atau langsung ngobrol sama tim manusia kita? Klik aja tombol santai di bawah:'
+        : 'Hai! Welcome ke *@YaniTechCS_Bot* 🤖\n\nBot Telegram ini siap nyapa buyer 24/7 — dari cek harga, katalog, auto-booking ke Google Sheets, sampai sambungin ke admin manusia. Tap tombol di bawah:',
     options:
       platform === 'telegram'
         ? [
             { id: 'harga', label: '💰 Harga & Paket Konten', action: 'scenario', targetId: 'harga' },
             { id: 'booking', label: '📅 Cek Jadwal & Booking', action: 'scenario', targetId: 'booking' },
             { id: 'katalog', label: '📦 Katalog Layanan', action: 'scenario', targetId: 'katalog' },
-            { id: 'admin', label: '👤 Hubungkan Admin', action: 'scenario', targetId: 'admin' },
+            { id: 'admin', label: '👤 Ngobrol sama Admin', action: 'scenario', targetId: 'admin' },
           ]
         : undefined,
   };
@@ -192,9 +192,9 @@ function buildBotResponse(scenarioId: string, platform: Platform): ChatMessage {
         time,
         badge: 'Eskalasi Admin Aktif · Handover < 5 mnt',
         text:
-          '👤 *Menghubungkan ke Admin Manusia YaniTech...*\n\n' +
-          'Ringkasan percakapan Anda sudah otomatis diteruskan agar Anda tidak perlu mengulang dari awal.\n\n' +
-          'Klik tombol di bawah untuk langsung terhubung ke tim kami secara real-time:',
+          '👤 *Nyambungin kamu ke Tim Manusia YaniTech...*\n\n' +
+          'Ringkasan obrolan tadi udah otomatis kita terusin biar kamu nggak perlu cerita ulang dari nol.\n\n' +
+          'Klik tombol di bawah buat langsung chat santai sama tim kita:',
         options: [
           { id: 'real-wa', label: '💬 Buka WhatsApp Admin', action: 'external-wa' },
           { id: 'real-tg', label: '✈️ Buka Telegram Admin', action: 'external-tg' },

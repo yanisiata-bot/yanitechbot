@@ -24,7 +24,7 @@ export const TransparencyBanner: React.FC<TransparencyBannerProps> = ({
           aria-hidden="true"
         />
         <p className="font-head font-bold text-xs uppercase tracking-[0.14em] text-[#C49BFF]">
-          Jelas dari Awal · Transparansi Biaya &amp; Pihak Ketiga
+          Jujur dari Awal · No Tipu-Tipu &amp; Biaya Pihak Ketiga
         </p>
       </div>
 
@@ -35,15 +35,15 @@ export const TransparencyBanner: React.FC<TransparencyBannerProps> = ({
           </span>
           <div>
             <h3 className="font-head font-bold text-sm sm:text-[0.95rem] text-white">
-              No Hidden Cost — Murni Biaya Jasa
+              No Hidden Cost — Pure Biaya Jasa
             </h3>
             <p className="mt-1 text-xs sm:text-[0.86rem] text-slate-300 leading-relaxed">
-              Semua angka di atas adalah{' '}
-              <strong className="text-white">biaya jasa produksi, setup, &amp; pengembangan</strong>{' '}
-              dari YaniTech — belum termasuk biaya pihak ketiga seperti domain kustom (
+              Semua angka di atas itu{' '}
+              <strong className="text-white">murni biaya jasa produksi, setup, &amp; development</strong>{' '}
+              dari YaniTech — belum termasuk biaya pihak ketiga kayak domain kustom (
               <code className="text-[#00D4FF] font-mono">.com/.id</code>), hosting berbayar,
-              VPS, token AI berbayar, kuota WhatsApp Cloud API di atas free-tier, atau daftar akun
-              Google Play Console / Apple Developer Program kalau pemakaianmu melebihi paket gratis.
+              VPS, token AI berbayar, kuota WA Cloud API di atas free-tier, atau akun Google Play
+              Console / Apple Developer kalau nanti pemakaianmu udah naik kelas.
             </p>
           </div>
         </div>
@@ -54,13 +54,13 @@ export const TransparencyBanner: React.FC<TransparencyBannerProps> = ({
           </span>
           <div>
             <h3 className="font-head font-bold text-sm sm:text-[0.95rem] text-white">
-              100% Akun &amp; Aset Atas Nama Bisnismu
+              100% Akun &amp; Aset Atas Nama Brand Kamu
             </h3>
             <p className="mt-1 text-xs sm:text-[0.86rem] text-slate-300 leading-relaxed">
-              Akun <strong className="text-white">WhatsApp Cloud API Resmi</strong>,{' '}
-              <strong className="text-white">Telegram Bot</strong>, Domain, hosting
+              Dari <strong className="text-white">WhatsApp Cloud API Resmi</strong>,{' '}
+              <strong className="text-white">Telegram Bot</strong>, domain, hosting
               (Vercel/Netlify), sampai API AI semuanya didaftarin atas nama bisnismu sendiri.
-              Kontrol penuh di tanganmu, dan <em>free-tier</em> udah siap pakai buat skala UMKM awal.
+              Nggak ada lock-in aneh-aneh — dan <em>free-tier</em>-nya udah lega buat start.
             </p>
           </div>
         </div>
