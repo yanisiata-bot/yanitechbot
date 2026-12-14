@@ -24,7 +24,7 @@ export const TransparencyBanner: React.FC<TransparencyBannerProps> = ({
           aria-hidden="true"
         />
         <p className="font-head font-bold text-xs uppercase tracking-[0.14em] text-[#C49BFF]">
-          Jujur dari Awal · No Tipu-Tipu &amp; Biaya Pihak Ketiga
+          Biar Enak dari Awal · Soal Biaya Pihak Ketiga
         </p>
       </div>
 
@@ -35,15 +35,15 @@ export const TransparencyBanner: React.FC<TransparencyBannerProps> = ({
           </span>
           <div>
             <h3 className="font-head font-bold text-sm sm:text-[0.95rem] text-white">
-              No Hidden Cost — Pure Biaya Jasa
+              Harga Murni Jasa, Nggak Ada Biaya Ngumpet
             </h3>
             <p className="mt-1 text-xs sm:text-[0.86rem] text-slate-300 leading-relaxed">
               Semua angka di atas itu{' '}
-              <strong className="text-white">murni biaya jasa produksi, setup, &amp; development</strong>{' '}
-              dari YaniTech — belum termasuk biaya pihak ketiga kayak domain kustom (
+              <strong className="text-white">murni biaya jasa produksi, setup, dan development</strong>{' '}
+              dari YaniTech. Belum termasuk biaya pihak ketiga kayak domain kustom (
               <code className="text-[#00D4FF] font-mono">.com/.id</code>), hosting berbayar,
-              VPS, token AI berbayar, kuota WA Cloud API di atas free-tier, atau akun Google Play
-              Console / Apple Developer kalau nanti pemakaianmu udah naik kelas.
+              VPS, token AI berbayar, kuota WA Cloud API di atas paket gratis, atau akun Google
+              Play Console / Apple Developer kalau nanti pemakaianmu udah makin besar.
             </p>
           </div>
         </div>
@@ -60,7 +60,7 @@ export const TransparencyBanner: React.FC<TransparencyBannerProps> = ({
               Dari <strong className="text-white">WhatsApp Cloud API Resmi</strong>,{' '}
               <strong className="text-white">Telegram Bot</strong>, domain, hosting
               (Vercel/Netlify), sampai API AI semuanya didaftarin atas nama bisnismu sendiri.
-              Nggak ada lock-in aneh-aneh — dan <em>free-tier</em>-nya udah lega buat start.
+              Semuanya tetap kamu pegang penuh, dan <em>free tier</em>-nya udah cukup lega buat mulai.
             </p>
           </div>
         </div>

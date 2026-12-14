@@ -280,9 +280,9 @@ export const PortfolioShowcase: React.FC = () => {
         {/* Header */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-end mb-10">
           <div className="lg:col-span-7">
-            <p className="yt-eyebrow mb-4">Portofolio &amp; Real Cases</p>
+            <p className="yt-eyebrow mb-4">Portofolio &amp; Studi Kasus</p>
             <h2 id="portofolio-heading" className="yt-h2 text-white">
-              Bukan cuma keren di layar — tapi beneran nyambungin buyer ke order.
+              Beberapa kerjaan yang udah kita bikin dan langsung kepake di lapangan.
             </h2>
           </div>
           <div className="lg:col-span-5 flex lg:justify-end">

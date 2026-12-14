@@ -47,8 +47,8 @@ function getWelcomeMessage(platform: Platform): ChatMessage {
     time: getTimeNow(),
     text:
       platform === 'whatsapp'
-        ? 'Hai! Kenalin, ini Asisten CS *YaniTech* yang standby 24/7 👋\n\nLagi mau intip paket mulai Rp 300rb, cek slot minggu ini, lihat katalog, atau langsung ngobrol sama tim manusia kita? Klik aja tombol santai di bawah:'
-        : 'Hai! Welcome ke *@YaniTechCS_Bot* 🤖\n\nBot Telegram ini siap nyapa buyer 24/7 — dari cek harga, katalog, auto-booking ke Google Sheets, sampai sambungin ke admin manusia. Tap tombol di bawah:',
+        ? 'Hai! Ini Asisten CS *YaniTech* yang standby 24 jam 👋\n\nLagi mau cek paket mulai Rp 300rb, lihat slot minggu ini, intip katalog, atau langsung chat sama admin? Klik aja tombol di bawah:'
+        : 'Hai! Selamat datang di *@YaniTechCS_Bot* 🤖\n\nBot Telegram ini siap bantu 24 jam buat cek harga, lihat katalog, catat booking ke Google Sheets, sampai sambungin ke admin. Pilih aja menu di bawah:',
     options:
       platform === 'telegram'
         ? [
@@ -70,17 +70,17 @@ function buildBotResponse(scenarioId: string, platform: Platform): ChatMessage {
         sender: 'bot',
         time,
         text:
-          '✨ *Daftar Paket Hemat Konten YaniTech (2–4 Hari Kerja)*\n\n' +
+          '✨ *Daftar Paket Hemat Konten YaniTech (2 sampai 4 Hari Kerja)*\n\n' +
           '• Carousel Express (2x5 slide): *Rp 300.000*\n' +
           '• 10 Image Polish + 2 Story: *Rp 300.000*\n' +
           '• Short Video / UGC Express Edit: *Rp 350.000*\n' +
           '• AI Virtual UGC (tanpa syuting): *Rp 450.000*\n' +
           '• Combo Hemat Visual (2 Carousel + 10 Img): *Rp 550.000* (Hemat 50rb)\n\n' +
-          'Mau coba hitung estimasi gabungan dengan Website/Bot?',
+          'Mau coba hitung estimasi gabungan sama Website atau Bot?',
         options: [
           { id: 'calc-jump', label: '🧮 Buka Kalkulator di Sebelah', action: 'scroll-calc' },
           { id: 'booking-next', label: '📅 Booking Slot Minggu Ini', action: 'scenario', targetId: 'booking' },
-          { id: 'admin-next', label: '👤 Konsultasi Admin', action: 'scenario', targetId: 'admin' },
+          { id: 'admin-next', label: '👤 Ngobrol sama Admin', action: 'scenario', targetId: 'admin' },
         ],
       };
 
@@ -91,15 +91,15 @@ function buildBotResponse(scenarioId: string, platform: Platform): ChatMessage {
         time,
         badge: 'Slot Live · Terhubung Google Sheets',
         text:
-          '📅 *Ketersediaan Slot Produksi Minggu Ini:*\n\n' +
-          '✅ Slot A — Mulai Besok (Express 2–3 hari)\n' +
-          '✅ Slot B — 2 Hari Lagi (Video / AI UGC)\n' +
-          '✅ Slot C — Minggu Depan (Web & Bot CS Setup)\n\n' +
-          'Klik salah satu slot di bawah untuk simulasi pencatatan booking otomatis ke Google Sheets:',
+          '📅 *Slot Produksi yang Kosong Minggu Ini:*\n\n' +
+          '✅ Slot A: Mulai Besok (Express 2 sampai 3 hari)\n' +
+          '✅ Slot B: 2 Hari Lagi (Video / AI UGC)\n' +
+          '✅ Slot C: Minggu Depan (Setup Web & Bot CS)\n\n' +
+          'Klik salah satu slot di bawah buat cobain simulasi catat booking otomatis ke Google Sheets:',
         options: [
           {
             id: 'slot-a',
-            label: '✅ Pilih Slot A (Express 2–3 Hari)',
+            label: '✅ Pilih Slot A (Express 2 s/d 3 Hari)',
             action: 'scenario',
             targetId: 'confirm-slot-a',
           },
@@ -116,8 +116,8 @@ function buildBotResponse(scenarioId: string, platform: Platform): ChatMessage {
     case 'confirm-slot-c': {
       const slotName =
         scenarioId === 'confirm-slot-a'
-          ? 'Slot A — Express Konten (2–3 Hari)'
-          : 'Slot C — Setup Web & Bot CS';
+          ? 'Slot A (Express Konten 2 s/d 3 Hari)'
+          : 'Slot C (Setup Web & Bot CS)';
       return {
         id: `bot-${Date.now()}`,
         sender: 'bot',
@@ -150,12 +150,12 @@ function buildBotResponse(scenarioId: string, platform: Platform): ChatMessage {
         sender: 'bot',
         time,
         text:
-          '📦 *Katalog 3 Pilar Solusi YaniTech (Biaya Jasa):*\n\n' +
-          '1️⃣ *Content Studio* — Image Polish, Carousel, Video 9:16, AI UGC (mulai Rp 300rb), & *Konten Bulanan Custom* (mulai Rp 1,5jt/bln)\n' +
-          '2️⃣ *AI Bot & Calculator (Jasa Setup/Dev)* — Bot FAQ Resmi WA Cloud API/Telegram Rp 650rb, Mini-Calculator Rp 650rb, Omni-CS Rp 2,8jt, & *Pemeliharaan CS/Update Bulanan* (mulai Rp 350rb/bln)\n' +
-          '3️⃣ *Web, Apps & Full Custom* — Bio-Link Rp 500rb, Landing Page Kilat Rp 850rb, WebApp/Android/iOS mulai Rp 4,5jt, & *Paket Full Custom* sesuai scope bisnis\n\n' +
-          '🛡️ *Transparan:* Jalur WA Cloud API Resmi (free 1.000 chat/bln) / Telegram Unlimited. Aset & akun 100% milik klien.\n' +
-          '🔥 *Bundle Populer:* "Tampil & Tanggap" Rp 3,65jt (Hemat 900rb).',
+          '📦 *Katalog 3 Pilar Layanan YaniTech (Biaya Jasa):*\n\n' +
+          '1️⃣ *Content Studio*: Image Polish, Carousel, Video 9:16, AI UGC (mulai Rp 300rb), dan *Konten Bulanan Custom* (mulai Rp 1,5jt/bln)\n' +
+          '2️⃣ *Bot & Calculator (Jasa Setup/Dev)*: Bot FAQ Resmi WA Cloud API/Telegram Rp 650rb, Mini Calculator Rp 650rb, Omni CS Rp 2,8jt, dan *Maintenance CS Bulanan* (mulai Rp 350rb/bln)\n' +
+          '3️⃣ *Web, Apps & Custom*: Bio Link Rp 500rb, Landing Page Kilat Rp 850rb, WebApp/Android/iOS mulai Rp 4,5jt, dan *Paket Full Custom*\n\n' +
+          '🛡️ *Transparan:* Jalur WA Cloud API Resmi (gratis 1.000 chat/bln) / Telegram Unlimited. Aset dan akun 100% milik klien.\n' +
+          '🔥 *Bundle Favorit:* "Tampil & Tanggap" Rp 3,65jt (Hemat 900rb).',
         options: [
           { id: 'cat-harga', label: '💰 Detail Paket Konten', action: 'scenario', targetId: 'harga' },
           { id: 'cat-bundle', label: '🚀 Info Bundle Auto-Closing', action: 'scenario', targetId: 'bundle-info' },
@@ -168,12 +168,12 @@ function buildBotResponse(scenarioId: string, platform: Platform): ChatMessage {
         sender: 'bot',
         time,
         text:
-          '🚀 *Bundle "Auto-Closing Funnel" — Rp 6.200.000 (Jasa Produksi & Setup · Hemat Rp 1,6jt)*\n\n' +
+          '🚀 *Bundle "Auto-Closing Funnel": Rp 6.200.000 (Jasa Produksi & Setup · Hemat Rp 1,6jt)*\n\n' +
           'Sudah termasuk:\n' +
-          '✓ Website Bisnis + Custom Calculator (termasuk deploy free-tier)\n' +
-          '✓ Jasa Setup Omni-CS Bot Resmi (WA Cloud API + Telegram Unlimited + Sheets)\n' +
+          '✓ Website Bisnis + Custom Calculator (termasuk deploy gratis)\n' +
+          '✓ Jasa Setup Omni CS Bot Resmi (WA Cloud API + Telegram Unlimited + Sheets)\n' +
           '✓ 4 Video Pendek / AI Virtual UGC siap iklan\n\n' +
-          '_Catatan: Exclude biaya pihak ketiga (domain kustom, kuota WA > 1.000 chat/bln, atau server/token AI berbayar)._',
+          '_Catatan: Belum termasuk biaya pihak ketiga (domain kustom, kuota WA > 1.000 chat/bln, atau server/token AI berbayar)._',
         options: [
           {
             id: 'wa-bundle',

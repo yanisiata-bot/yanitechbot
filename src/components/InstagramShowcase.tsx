@@ -132,25 +132,25 @@ export const InstagramShowcase: React.FC = () => {
             id="ig-showcase-heading"
             className="mt-5 font-head font-extrabold text-[clamp(1.9rem,4vw,3.25rem)] leading-[1.08] tracking-[-0.03em] text-white"
           >
-            KARYA REAL YANG BIKIN AUDIENS{' '}
+            KARYA ASLI YANG BIKIN{' '}
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#00D4FF] via-[#C49BFF] to-[#F2994A]">
-              STOP SCROLL &amp; RELATE.
+              ORANG BETAH NONTON.
             </span>
           </h2>
 
           <p className="mt-4 text-slate-300 text-sm sm:text-base leading-relaxed">
-            Zero contoh comotan — mulai dari <strong className="text-white">6 Reels</strong>{' '}
+            Semua ini beneran bikinan kita sendiri. Ada <strong className="text-white">6 Reels</strong>{' '}
             <strong className="text-[#00D4FF]">@yanitech</strong> (tembus{' '}
             <strong className="text-[#F2A359]">
               {TOTAL_SAMPLE_VIEWS.toLocaleString('id-ID')}+ organic views
             </strong>
             ), <strong className="text-white">2 Video Iklan &amp; Brand</strong>,{' '}
-            <strong className="text-white">3 storytelling otomotif</strong>{' '}
+            <strong className="text-white">3 konten otomotif</strong>{' '}
             <strong className="text-[#C49BFF]">@rideretro</strong>,{' '}
             <strong className="text-white">2 cerita visual</strong>{' '}
-            <strong className="text-[#00D4FF]">@yanisiatawriter</strong>, sampai{' '}
-            <strong className="text-white">3 Carousel edukasi &amp; promo</strong>. Langsung klik
-            play 1 tap, atau swipe slide-nya di sini buat ngerasain pacing-nya sendiri.
+            <strong className="text-[#00D4FF]">@yanisiatawriter</strong>, plus{' '}
+            <strong className="text-white">3 Carousel edukasi &amp; promo</strong>. Tinggal klik
+            play atau geser slide-nya langsung di sini.
           </p>
 
           {/* Filter Pills */}
@@ -518,7 +518,7 @@ export const InstagramShowcase: React.FC = () => {
             ) : (
               <span className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-[#162038]/90 border border-[#00D4FF]/35 text-slate-200 font-head font-semibold">
                 <Clapperboard className="w-3.5 h-3.5 text-[#00D4FF]" />
-                Contoh Produksi Konten &amp; Brand — Bisa Custom untuk Bisnis Kamu
+                Contoh Produksi Konten &amp; Brand, Bisa Custom buat Bisnis Kamu
               </span>
             )}
           </div>

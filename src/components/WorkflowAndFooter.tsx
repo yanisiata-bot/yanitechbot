@@ -15,14 +15,14 @@ export const WorkflowAndFooter: React.FC = () => {
       >
         <div className="max-w-[1280px] mx-auto px-4 sm:px-8 lg:px-12">
           <div className="max-w-3xl">
-            <p className="yt-eyebrow mb-4">Cara Mainnya</p>
+            <p className="yt-eyebrow mb-4">Alur Kerja</p>
             <h2 id="alur-heading" className="yt-h2 text-white">
-              4 step santai. Kirim bahan, kita racik rasa &amp; sistemnya, langsung gas jualan.
+              Alurnya simpel aja, cuma 4 tahap.
             </h2>
             <p className="mt-4 text-slate-300 text-[1.04rem] leading-relaxed">
-              No drama meeting berjam-jam. AI bikin eksekusinya ngebut, tapi <em>human touch</em>{' '}
-              tim YaniTech yang jaga karakter visual, alur bot, &amp; hasil akhirnya biar tetap
-              manusiawi dan nggak terasa kayak robot.
+              Nggak usah ribet meeting berjam-jam. AI bantu prosesnya lebih cepat, sementara tim
+              YaniTech tetap pegang rasa visual, alur bot, dan pengecekan akhir supaya hasilnya
+              terasa alami buat pembeli kamu.
             </p>
           </div>
 
@@ -81,13 +81,13 @@ export const WorkflowAndFooter: React.FC = () => {
         </div>
       </section>
 
-      {/* NATIVE FAQ ACCORDION (BLUEPRINT.md Zero-JS <details> pattern) */}
+      {/* NATIVE FAQ ACCORDION */}
       <section aria-labelledby="faq-heading" className="py-16 lg:py-24 bg-[#0A1128]/45">
         <div className="max-w-[1280px] mx-auto px-4 sm:px-8 lg:px-12 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
           <div className="lg:col-span-4">
             <p className="yt-eyebrow mb-4">FAQ</p>
             <h2 id="faq-heading" className="yt-h2 text-white">
-              Yang paling sering masuk ke chat kita.
+              Pertanyaan yang paling sering ditanyain.
             </h2>
           </div>
 
@@ -115,7 +115,7 @@ export const WorkflowAndFooter: React.FC = () => {
         </div>
       </section>
 
-      {/* CLOSING MULTI-CHANNEL CTA (BLUEPRINT.md zero-friction funnel) */}
+      {/* CLOSING MULTI-CHANNEL CTA */}
       <section
         id="kontak"
         aria-labelledby="cta-heading"
@@ -123,16 +123,16 @@ export const WorkflowAndFooter: React.FC = () => {
       >
         <div className="max-w-[1280px] mx-auto px-4 sm:px-8 lg:px-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
           <div className="lg:col-span-8">
-            <p className="yt-eyebrow mb-4">Yuk Mulai Ngobrol</p>
+            <p className="yt-eyebrow mb-4">Yuk Ngobrol Dulu</p>
             <h2
               id="cta-heading"
               className="font-head font-extrabold text-[clamp(2rem,4.8vw,4rem)] leading-[1.05] tracking-[-0.03em] text-white"
             >
-              Siap bikin brand kamu lebih relate, dipercaya, &amp; jalan 24/7?
+              Mau mulai beresin konten atau sistem jualanmu?
             </h2>
             <p className="mt-5 text-slate-300 text-base sm:text-lg max-w-2xl leading-relaxed">
-              Santai aja, nggak harus udah tau mau ambil paket mana. Spill dulu cerita &amp; kendala
-              bisnismu di chat — ngobrol awal gratis, no pressure, no hard-selling.
+              Nggak perlu udah punya rencana matang. Ceritain aja dulu di chat lagi butuh apa atau
+              lagi mentok di mana. Ngobrol awal gratis kok, santai aja.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <a
@@ -174,16 +174,16 @@ export const WorkflowAndFooter: React.FC = () => {
           <div className="lg:col-span-4 flex flex-col items-start lg:items-end lg:text-right">
             <YaniTechLogo variant="stacked" />
             <p className="mt-3 font-head font-bold text-base text-white">
-              Konten Punya Rasa. Sistem Nyambung 24/7.
+              Konten yang Bikin Orang Noleh. Sistem yang Ngerjain Chat 24 Jam.
             </p>
             <p className="mt-1 text-xs font-mono text-[#00D4FF]">
-              Human-First Content Studio &amp; Connected AI Systems
+              Content Studio · Bot CS 24 Jam · Web &amp; Apps
             </p>
           </div>
         </div>
       </section>
 
-      {/* GLOBAL FOOTER (4-col asymmetric BLUEPRINT.md grid) */}
+      {/* GLOBAL FOOTER */}
       <footer className="bg-[#060B1A]/70 border-t border-[#9E9E9E]/15 pt-14 pb-8 text-sm text-slate-300">
         <div className="max-w-[1280px] mx-auto px-4 sm:px-8 lg:px-12">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10 pb-12">
@@ -191,12 +191,11 @@ export const WorkflowAndFooter: React.FC = () => {
             <div className="sm:col-span-2 lg:col-span-4">
               <YaniTechLogo variant="footer" />
               <p className="mt-4 font-head font-semibold text-white text-base max-w-xs">
-                Human-First Content Studio &amp; Connected AI Systems.
+                Content Studio, Bot CS 24 Jam &amp; Web Praktis.
               </p>
               <p className="mt-2 text-xs text-[#9E9E9E] leading-relaxed max-w-sm">
-                Bantuin brand kamu makin relate lewat visual &amp; cerita yang nggak kaku, terus
-                nyambung mulus ke Bot CS resmi, kalkulator harga interaktif, sampai website &amp;
-                aplikasi praktis.
+                Bantuin bisnismu bikin konten yang akrab sama pembeli, nyambung ke Bot CS resmi,
+                kalkulator harga interaktif, sampai website dan aplikasi harian.
               </p>
             </div>
 

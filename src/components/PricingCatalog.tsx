@@ -23,14 +23,13 @@ export const PricingCatalog: React.FC = () => {
           <div className="lg:col-span-7">
             <p className="yt-eyebrow mb-4">Paket &amp; Harga</p>
             <h2 id="paket-heading" className="yt-h2 text-white">
-              Harga blak-blakan di depan. Mulai Rp 300rb sampai Full Custom.
+              Harga jelas di depan. Mulai Rp 300rb sampai Full Custom.
             </h2>
             <p className="mt-4 text-slate-300 text-[1.02rem] leading-relaxed max-w-[42em]">
-              Mau <em>test the waters</em> dulu lewat{' '}
-              <strong className="text-white">Paket Hemat UMKM</strong> (bahan cukup dari HP), atau
-              langsung tancap gas pakai{' '}
+              Mau mulai kecil dulu lewat <strong className="text-white">Paket Hemat UMKM</strong>{' '}
+              (bahan cukup dari HP), atau langsung ambil{' '}
               <strong className="text-white">Paket Growth, Retainer, &amp; Full Custom</strong> biar
-              brand kamu makin konsisten &amp; auto-connected.
+              konten dan sistem jualanmu jalan bareng.
             </p>
           </div>
 
@@ -53,7 +52,7 @@ export const PricingCatalog: React.FC = () => {
               >
                 Paket Hemat UMKM
                 <span className="block text-[0.68rem] font-normal opacity-85">
-                  300rb – 1jt · 9 Paket
+                  300rb s/d 1jt · 9 Paket
                 </span>
               </button>
               <button
@@ -69,7 +68,7 @@ export const PricingCatalog: React.FC = () => {
               >
                 Paket Growth &amp; Custom
                 <span className="block text-[0.68rem] font-normal opacity-90">
-                  Retainer, Bundle &amp; Full Custom · 9 Paket
+                  Retainer, Bundle &amp; Custom · 9 Paket
                 </span>
               </button>
             </div>
@@ -85,13 +84,14 @@ export const PricingCatalog: React.FC = () => {
             <Sparkles className="w-4 h-4 text-[#00D4FF] shrink-0" />
             {activeTab === 'hemat' ? (
               <span>
-                <strong className="text-white">Paket Hemat &amp; Express (Rp 300rb – Rp 1jt):</strong>{' '}
-                Foto/rekaman/teks dari kamu · Pengerjaan sat-set <strong className="text-[#00D4FF]">2–4 Hari Kerja</strong>.
+                <strong className="text-white">Paket Hemat &amp; Express (Rp 300rb s/d Rp 1jt):</strong>{' '}
+                Foto, rekaman, atau teks dari kamu · Pengerjaan cepat{' '}
+                <strong className="text-[#00D4FF]">2 sampai 4 Hari Kerja</strong>.
               </span>
             ) : (
               <span>
                 <strong className="text-white">Paket Growth, Retainer Bulanan, &amp; Full Custom:</strong>{' '}
-                Bebas atur konten bulanan, maintenance Bot CS rutin, bundle hemat sampai{' '}
+                Bisa atur konten bulanan, maintenance Bot CS rutin, bundle hemat sampai{' '}
                 <strong className="text-[#F2A359]">Rp 1,6 juta</strong>, sampai proyek Full Custom.
               </span>
             )}
@@ -100,7 +100,7 @@ export const PricingCatalog: React.FC = () => {
             href="#price-calculator"
             className="text-xs font-head font-semibold text-[#00D4FF] hover:underline shrink-0"
           >
-            Atau rakit sendiri di Kalkulator →
+            Atau hitung sendiri di Kalkulator →
           </a>
         </div>
 

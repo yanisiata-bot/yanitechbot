@@ -103,7 +103,7 @@ export const PriceCalculator: React.FC = () => {
 
     return {
       total: sum,
-      daysLabel: minEst === 0 ? 'Pilih minimal 1 layanan' : `${minEst}–${maxEst} Hari Kerja`,
+      daysLabel: minEst === 0 ? 'Pilih minimal 1 layanan' : `${minEst} sampai ${maxEst} Hari Kerja`,
       lineItems: items,
     };
   }, [carouselQty, imagePolishQty, videoQty, videoType, videoUnitPrice, webOption, botOption, miniCalc, csMaintenance]);
@@ -113,7 +113,7 @@ export const PriceCalculator: React.FC = () => {
       return 'Halo YaniTech, saya ingin konsultasi paket layanan yang paling pas untuk bisnis saya.';
     }
     const bullets = lineItems
-      .map((item, idx) => `${idx + 1}. ${item.label} — ${formatIDR(item.cost)}`)
+      .map((item, idx) => `${idx + 1}. ${item.label}: ${formatIDR(item.cost)}`)
       .join('\n');
     return (
       `Halo YaniTech, saya baru menyusun estimasi jasa di website:\n\n` +

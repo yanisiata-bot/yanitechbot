@@ -61,18 +61,18 @@ export const ServicesPillars: React.FC = () => {
       className="py-20 lg:py-28 bg-[#0D1631]/55 border-y border-[#9E9E9E]/15"
     >
       <div className="max-w-[1280px] mx-auto px-4 sm:px-8 lg:px-12">
-        {/* Section Header (12-col editorial split from BLUEPRINT.md) */}
+        {/* Section Header */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-end mb-10 lg:mb-14">
           <div className="lg:col-span-7">
-            <p className="yt-eyebrow mb-4">3 Pilar Mainan YaniTech</p>
+            <p className="yt-eyebrow mb-4">Layanan YaniTech</p>
             <h2 id="layanan-heading" className="yt-h2 text-white">
-              Bikin brand kamu dilirik, dipercaya, dan gampang dibeli.
+              Dari bikin orang kepo di feed, sampai mereka klik beli tanpa ribet.
             </h2>
           </div>
           <div className="lg:col-span-5">
             <p className="text-slate-300 text-[1.02rem] leading-relaxed">
-              Pilih kategori di bawah atau klik kartu mana aja buat intip deliverables, lama
-              pengerjaan, &amp; estimasi budget-nya — no nebak-nebak.
+              Pilih kategori di bawah atau klik kartunya buat lihat rincian deliverables, lama
+              pengerjaan, dan perkiraan harganya.
             </p>
           </div>
         </div>
@@ -138,7 +138,7 @@ export const ServicesPillars: React.FC = () => {
           >
             <div>
               <p className={`text-xs font-mono uppercase tracking-[0.12em] ${PILLAR_ACCENT[activePillarMeta.id].code}`}>
-                Pilar {activePillarMeta.number} — {activePillarMeta.label}
+                Pilar {activePillarMeta.number}: {activePillarMeta.label}
               </p>
               <p className="mt-1 font-head font-bold text-lg text-white">
                 {activePillarMeta.tagline}
