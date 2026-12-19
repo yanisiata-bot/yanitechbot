@@ -627,26 +627,26 @@ export const PRICING_PACKAGES: PricingPackage[] = [
 export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
   {
     id: 'toko-pencils-line-bsd',
-    title: 'Toko Pencils Line BSD: Katalog Interaktif Toko Offline',
+    title: 'Toko Pencils Line BSD: Toko Offline Rasa Digital yang Akrab',
     category: 'Web & App',
     typeBadge: 'Live Website · Toko Offline',
-    clientTag: 'Toko ATK, Perlengkapan Sekolah, Kantor & Jasa Print Sektor 12 BSD',
+    clientTag: 'Toko ATK, Kebutuhan Sekolah, Kantor & Print di Kencana Loka BSD',
     liveUrl: 'https://tokopencilsline-bsd.vercel.app/',
     summary:
-      'Website katalog interaktif buat toko offline ATK dan percetakan di BSD. Pembeli bisa eksplor barang langsung lewat meja visual yang suasananya berubah pagi, siang, dan malam, cek status jasa printer live, terus klik tanya stok ke WA atau langsung buka Google Maps.',
+      'Bikin toko offline langganan warga BSD terasa hadir langsung di HP sebelum keluar rumah. Dari orang tua yang buru-buru cari perlengkapan sekolah anak sampai yang butuh print dadakan, semua bisa cek 1.811 produk live, tanya AI, atau langsung chat Kak Ika tanpa takut zonk di jalan.',
     problem:
-      'Pembeli sekitar BSD sering bingung barang apa aja yang ready di toko offline sebelum datang, atau ragu apakah jasa print lagi buka. Kalau semua harus ditanya manual satu per satu, pembeli keburu malas dan toko jadi repot.',
+      'Banyak pembeli sekitar BSD males keluar rumah cuma buat nebak-nebak barangnya ready atau nggak, apalagi pas mepet butuh alat tulis anak atau print kantor. Kalau semua harus tanya manual lewat chat, pembeli keburu ribet dan kasir toko juga kewalahan.',
     solution: [
-      'Meja katalog visual interaktif dengan pin kategori bercahaya dan tampilan otomatis Pagi, Siang, sampai Malam',
-      'Pencarian cepat produk ATK sekolah, kantor, printer & tinta, kado, sampai status Jasa Printer real time',
-      'Tombol tanya stok dan minta foto asli langsung ke WhatsApp plus arah Google Maps ke Sektor 12 BSD',
+      'Meja katalog visual yang hangat dan hidup dengan suasana Pagi, Siang, sampai Malam yang terasa kayak mampir langsung ke toko',
+      'Tersambung live ke 1.811 stok kasir iPos 5 lengkap dengan fitur Tanya AI dan cari barang lewat foto biar nggak bingung nama produknya',
+      'Status toko buka real time, keranjang belanja praktis, plus tombol Bantuan Kak Ika via WA dan arah Google Maps sekali tap',
     ],
     metrics: [
-      { label: 'Mode Meja', value: 'Pagi · Siang · Malam' },
-      { label: 'Status', value: 'Live Website' },
-      { label: 'Integrasi', value: 'WA + Maps' },
+      { label: 'Katalog Live', value: '1.811 Produk' },
+      { label: 'Fitur Pintar', value: 'Tanya AI + Foto' },
+      { label: 'Koneksi', value: 'iPos 5 + WA' },
     ],
-    stackOrDeliverables: ['Interactive Visual Desk', 'Live Print Status', 'WhatsApp & Maps Sync', 'Mobile Friendly'],
+    stackOrDeliverables: ['Interactive Visual Desk', 'Live iPos 5 Sync', 'Tanya AI & Photo Search', 'WA & Maps Integration'],
     visualType: 'pencilsline-web',
   },
   {

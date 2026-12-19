@@ -308,7 +308,9 @@ export const InstagramShowcase: React.FC = () => {
                       alt={item.title}
                       loading="lazy"
                       className={`w-full h-full bg-[#0A1128] ${
-                        item.type === 'carousel' ? 'object-contain' : 'object-cover'
+                        item.type === 'carousel' && item.category !== 'website'
+                          ? 'object-contain'
+                          : 'object-cover object-top'
                       }`}
                     />
                   )}
@@ -448,7 +450,7 @@ export const InstagramShowcase: React.FC = () => {
                         {item.title}
                       </p>
                       <div className="mt-2.5 flex items-center justify-between gap-2">
-                        <span className="text-xs font-mono text-slate-300">{item.handle}</span>
+                        <span className="text-xs font-mono text-slate-300 truncate">{item.handle}</span>
                         {item.instagramUrl ? (
                           <a
                             href={item.instagramUrl}
