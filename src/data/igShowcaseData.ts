@@ -1,5 +1,5 @@
 export type ShowcaseMediaType = 'video' | 'carousel';
-export type ShowcaseCategory = 'reels' | 'ads' | 'rideretro' | 'writer' | 'carousel';
+export type ShowcaseCategory = 'reels' | 'ads' | 'rideretro' | 'writer' | 'carousel' | 'website';
 
 export interface IgShowcaseItem {
   id: string;
@@ -12,7 +12,7 @@ export interface IgShowcaseItem {
   badgeLabel?: string;
   typePillLabel?: string;
   handle: string;
-  socialPlatform?: 'instagram' | 'youtube';
+  socialPlatform?: 'instagram' | 'youtube' | 'website';
   instagramUrl?: string;
   instagramCtaLabel?: string;
   coverUrl: string;
@@ -37,6 +37,27 @@ export const IG_SHOWCASE_ITEMS: IgShowcaseItem[] = [
     coverUrl: './assets/showcase/web/vid-silica-cover.jpg',
     videoUrl: './assets/showcase/web/vid-silica.mp4',
     accent: 'copper',
+  },
+  // Live Client Website Showcase: Toko Pencils Line BSD
+  {
+    id: 'web-toko-pencils-line',
+    type: 'carousel',
+    category: 'website',
+    title: 'Toko Pencils Line BSD: Website Katalog Interaktif Toko Offline (Suasana Pagi, Siang & Malam)',
+    shortLabel: 'Web · Pencils Line',
+    badgeLabel: 'Live Website',
+    typePillLabel: 'Website',
+    handle: 'tokopencilsline-bsd.vercel.app',
+    socialPlatform: 'website',
+    instagramUrl: 'https://tokopencilsline-bsd.vercel.app/',
+    instagramCtaLabel: 'Buka Website Live Toko Pencils Line BSD',
+    coverUrl: './assets/showcase/web/pencilsline-siang.jpg',
+    slides: [
+      './assets/showcase/web/pencilsline-pagi.jpg',
+      './assets/showcase/web/pencilsline-siang.jpg',
+      './assets/showcase/web/pencilsline-malam.jpg',
+    ],
+    accent: 'neon',
   },
   // Commercial / Spec Ad 1: Car Ad
   {

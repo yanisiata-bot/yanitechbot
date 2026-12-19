@@ -4,7 +4,9 @@ import {
   Bot,
   Car,
   Check,
+  ExternalLink,
   FileText,
+  Globe,
   SlidersHorizontal,
   Sparkles,
   Table2,
@@ -24,6 +26,84 @@ const FILTER_CATEGORIES: PortfolioCategory[] = [
   'Bot & Calculator',
   'Konten & Video',
 ];
+
+const PENCILSLINE_SCENES = [
+  { id: 'pagi', label: 'Pagi', src: './assets/showcase/web/pencilsline-pagi.jpg' },
+  { id: 'siang', label: 'Siang', src: './assets/showcase/web/pencilsline-siang.jpg' },
+  { id: 'malam', label: 'Malam', src: './assets/showcase/web/pencilsline-malam.jpg' },
+] as const;
+
+/** Interactive live preview for Toko Pencils Line BSD desk catalog */
+const PencilsLineVisualPreview: React.FC = () => {
+  const [sceneIdx, setSceneIdx] = useState(1);
+  const scene = PENCILSLINE_SCENES[sceneIdx];
+
+  return (
+    <div
+      className="relative h-56 rounded-editorial overflow-hidden border border-amber-400/35 bg-[#0A1128] select-none flex flex-col"
+      onClick={(e) => e.stopPropagation()}
+    >
+      {/* Mini Browser Chrome */}
+      <div className="relative z-10 px-3 py-1.5 bg-[#0A1128]/92 border-b border-white/10 flex items-center justify-between gap-2">
+        <div className="flex items-center gap-1.5 min-w-0">
+          <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shrink-0" />
+          <span className="text-[0.64rem] font-mono text-amber-300 truncate">
+            tokopencilsline-bsd.vercel.app
+          </span>
+        </div>
+        <div className="flex items-center gap-1 shrink-0">
+          {PENCILSLINE_SCENES.map((s, idx) => (
+            <button
+              key={s.id}
+              type="button"
+              onClick={() => setSceneIdx(idx)}
+              className={`px-2 py-0.5 rounded-full text-[0.6rem] font-head font-bold transition-colors ${
+                idx === sceneIdx
+                  ? 'bg-amber-400 text-[#0A1128]'
+                  : 'bg-white/10 text-slate-300 hover:bg-white/20'
+              }`}
+            >
+              {s.label}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {/* Desk Visual with Pulsing Category Pins */}
+      <div className="relative flex-1 overflow-hidden">
+        <img
+          src={scene.src}
+          alt={`Meja Katalog Toko Pencils Line BSD (${scene.label})`}
+          className="w-full h-full object-cover object-center transition-all duration-300"
+        />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0A1128]/80 via-transparent to-transparent" />
+
+        {/* Sample Interactive Hotspot Dots matching the live site */}
+        <span
+          title="ATK & Sekolah"
+          className="absolute left-[34%] top-[46%] w-3 h-3 rounded-full bg-amber-400 border border-white shadow-[0_0_12px_rgba(251,191,36,0.95)] animate-pulse"
+        />
+        <span
+          title="Printer & Tinta"
+          className="absolute left-[79%] top-[53%] w-3 h-3 rounded-full bg-[#00D4FF] border border-white shadow-[0_0_12px_rgba(0,212,255,0.95)] animate-pulse"
+        />
+        <span
+          title="Perlengkapan Pramuka & Kado"
+          className="absolute left-[14%] top-[41%] w-3 h-3 rounded-full bg-pink-400 border border-white shadow-[0_0_12px_rgba(244,114,182,0.95)] animate-pulse"
+        />
+
+        <div className="absolute bottom-2 inset-x-3 flex items-center justify-between text-[0.64rem] font-mono text-slate-200">
+          <span className="px-2 py-0.5 rounded bg-black/65 border border-amber-400/35 text-amber-200">
+            Klik Pagi / Siang / Malam
+          </span>
+          <span className="px-2 py-0.5 rounded bg-emerald-500/20 border border-emerald-400/40 text-emerald-300">
+            Live di Vercel
+          </span>
+        </div>
+      </div>
+    </div>
+  );
+};
 
 /** Interactive Before/After comparison card (adapted from mereka.si .ba__frame) */
 const BeforeAfterVisualPreview: React.FC = () => {
@@ -114,6 +194,10 @@ const BeforeAfterVisualPreview: React.FC = () => {
 };
 
 const ProjectVisualCanvas: React.FC<{ type: PortfolioProject['visualType'] }> = ({ type }) => {
+  if (type === 'pencilsline-web') {
+    return <PencilsLineVisualPreview />;
+  }
+
   if (type === 'visual-ugc') {
     return <BeforeAfterVisualPreview />;
   }
@@ -365,14 +449,28 @@ export const PortfolioShowcase: React.FC = () => {
                     </span>
                   ))}
                 </div>
-                <button
-                  type="button"
-                  onClick={() => setSelectedProject(project)}
-                  className="inline-flex items-center gap-1.5 font-head font-semibold text-sm text-[#00D4FF] hover:text-white border-b border-[#00D4FF]/40 hover:border-[#00D4FF] pb-0.5 transition-colors"
-                >
-                  Bedah Studi Kasus
-                  <ArrowRight className="w-4 h-4 yt-arrow" />
-                </button>
+                <div className="flex flex-wrap items-center gap-3">
+                  {project.liveUrl && (
+                    <a
+                      href={project.liveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/40 text-emerald-300 hover:text-white font-head font-semibold text-xs transition-colors"
+                    >
+                      <Globe className="w-3.5 h-3.5" />
+                      Buka Web Live
+                      <ExternalLink className="w-3 h-3" />
+                    </a>
+                  )}
+                  <button
+                    type="button"
+                    onClick={() => setSelectedProject(project)}
+                    className="inline-flex items-center gap-1.5 font-head font-semibold text-sm text-[#00D4FF] hover:text-white border-b border-[#00D4FF]/40 hover:border-[#00D4FF] pb-0.5 transition-colors"
+                  >
+                    Bedah Studi Kasus
+                    <ArrowRight className="w-4 h-4 yt-arrow" />
+                  </button>
+                </div>
               </div>
             </article>
           ))}
@@ -454,17 +552,31 @@ export const PortfolioShowcase: React.FC = () => {
                   </span>
                 ))}
               </div>
-              <a
-                href={buildWhatsAppUrl(
-                  `Halo YaniTech, saya habis lihat showcase *${selectedProject.title}* di website dan tertarik bikin yang mirip buat bisnis saya.`
+              <div className="flex flex-wrap items-center gap-2.5">
+                {selectedProject.liveUrl && (
+                  <a
+                    href={selectedProject.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 min-h-[44px] px-4 rounded-full border border-[#00D4FF]/55 hover:border-[#00D4FF] bg-[#0A1128] text-[#00D4FF] hover:text-white font-head font-semibold text-sm transition-colors"
+                  >
+                    <Globe className="w-4 h-4" />
+                    Kunjungi Website
+                    <ExternalLink className="w-3.5 h-3.5" />
+                  </a>
                 )}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group inline-flex items-center gap-2 min-h-[44px] px-5 rounded-full bg-[#B87333] hover:bg-[#CC823E] text-white font-head font-semibold text-sm shadow-yt-copper transition-colors"
-              >
-                Bikin yang Mirip Buat Brandmu
-                <ArrowRight className="w-4 h-4 yt-arrow" />
-              </a>
+                <a
+                  href={buildWhatsAppUrl(
+                    `Halo YaniTech, saya habis lihat showcase *${selectedProject.title}* di website dan tertarik bikin yang mirip buat bisnis saya.`
+                  )}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group inline-flex items-center gap-2 min-h-[44px] px-5 rounded-full bg-[#B87333] hover:bg-[#CC823E] text-white font-head font-semibold text-sm shadow-yt-copper transition-colors"
+                >
+                  Bikin yang Mirip Buat Brandmu
+                  <ArrowRight className="w-4 h-4 yt-arrow" />
+                </a>
+              </div>
             </div>
           </div>
         </div>

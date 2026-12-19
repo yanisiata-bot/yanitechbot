@@ -49,12 +49,13 @@ export interface PortfolioProject {
   category: Exclude<PortfolioCategory, 'Semua'>;
   typeBadge: string;
   clientTag: string;
+  liveUrl?: string;
   summary: string;
   problem: string;
   solution: string[];
   metrics: { label: string; value: string }[];
   stackOrDeliverables: string[];
-  visualType: 'automotive-web' | 'catatpintar-ai' | 'omni-bot' | 'visual-ugc';
+  visualType: 'pencilsline-web' | 'automotive-web' | 'catatpintar-ai' | 'omni-bot' | 'visual-ugc';
 }
 
 export const PILLARS: PillarMeta[] = [
@@ -624,6 +625,30 @@ export const PRICING_PACKAGES: PricingPackage[] = [
 ];
 
 export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
+  {
+    id: 'toko-pencils-line-bsd',
+    title: 'Toko Pencils Line BSD: Katalog Interaktif Toko Offline',
+    category: 'Web & App',
+    typeBadge: 'Live Website · Toko Offline',
+    clientTag: 'Toko ATK, Perlengkapan Sekolah, Kantor & Jasa Print Sektor 12 BSD',
+    liveUrl: 'https://tokopencilsline-bsd.vercel.app/',
+    summary:
+      'Website katalog interaktif buat toko offline ATK dan percetakan di BSD. Pembeli bisa eksplor barang langsung lewat meja visual yang suasananya berubah pagi, siang, dan malam, cek status jasa printer live, terus klik tanya stok ke WA atau langsung buka Google Maps.',
+    problem:
+      'Pembeli sekitar BSD sering bingung barang apa aja yang ready di toko offline sebelum datang, atau ragu apakah jasa print lagi buka. Kalau semua harus ditanya manual satu per satu, pembeli keburu malas dan toko jadi repot.',
+    solution: [
+      'Meja katalog visual interaktif dengan pin kategori bercahaya dan tampilan otomatis Pagi, Siang, sampai Malam',
+      'Pencarian cepat produk ATK sekolah, kantor, printer & tinta, kado, sampai status Jasa Printer real time',
+      'Tombol tanya stok dan minta foto asli langsung ke WhatsApp plus arah Google Maps ke Sektor 12 BSD',
+    ],
+    metrics: [
+      { label: 'Mode Meja', value: 'Pagi · Siang · Malam' },
+      { label: 'Status', value: 'Live Website' },
+      { label: 'Integrasi', value: 'WA + Maps' },
+    ],
+    stackOrDeliverables: ['Interactive Visual Desk', 'Live Print Status', 'WhatsApp & Maps Sync', 'Mobile Friendly'],
+    visualType: 'pencilsline-web',
+  },
   {
     id: 'automotive-detailing',
     title: 'Automotive Detailing & Workshop Interactive Catalog',

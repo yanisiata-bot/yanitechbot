@@ -6,6 +6,7 @@ import {
   Eye,
   ExternalLink,
   Film,
+  Globe,
   Images,
   Instagram,
   Maximize2,
@@ -41,6 +42,7 @@ export const InstagramShowcase: React.FC = () => {
   const counts = useMemo(
     () => ({
       all: IG_SHOWCASE_ITEMS.length,
+      website: IG_SHOWCASE_ITEMS.filter((i) => i.category === 'website').length,
       reels: IG_SHOWCASE_ITEMS.filter((i) => i.category === 'reels').length,
       ads: IG_SHOWCASE_ITEMS.filter((i) => i.category === 'ads').length,
       rideretro: IG_SHOWCASE_ITEMS.filter((i) => i.category === 'rideretro').length,
@@ -125,7 +127,7 @@ export const InstagramShowcase: React.FC = () => {
         <div className="text-center max-w-3xl mx-auto">
           <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-[#9B5CFF]/45 bg-[#9B5CFF]/12 text-[#C49BFF] font-head font-bold text-[0.72rem] uppercase tracking-[0.14em]">
             <Instagram className="w-3.5 h-3.5" />
-            Karya Real · @yanitech · @rideretro · @yanisiatawriter
+            Karya Real · @yanitech · @rideretro · @yanisiatawriter · Web Live
           </span>
 
           <h2
@@ -139,7 +141,10 @@ export const InstagramShowcase: React.FC = () => {
           </h2>
 
           <p className="mt-4 text-slate-300 text-sm sm:text-base leading-relaxed">
-            Semua ini beneran bikinan kita sendiri. Ada <strong className="text-white">6 Reels</strong>{' '}
+            Semua ini beneran bikinan kita sendiri. Ada{' '}
+            <strong className="text-white">Website Katalog Interaktif</strong>{' '}
+            <strong className="text-[#00D4FF]">Toko Pencils Line BSD</strong>,{' '}
+            <strong className="text-white">6 Reels</strong>{' '}
             <strong className="text-[#00D4FF]">@yanitech</strong> (tembus{' '}
             <strong className="text-[#F2A359]">
               {TOTAL_SAMPLE_VIEWS.toLocaleString('id-ID')}+ organic views
@@ -162,6 +167,7 @@ export const InstagramShowcase: React.FC = () => {
             {(
               [
                 { id: 'all', label: `Semua (${counts.all})` },
+                { id: 'website', label: `Website Live (${counts.website})` },
                 { id: 'reels', label: `Reels @yanitech (${counts.reels})` },
                 { id: 'ads', label: `Iklan & Brand (${counts.ads})` },
                 { id: 'rideretro', label: `@rideretro (${counts.rideretro})` },
@@ -348,6 +354,11 @@ export const InstagramShowcase: React.FC = () => {
                           <Clapperboard className="w-3.5 h-3.5 text-[#00D4FF]" />
                           {item.badgeLabel}
                         </span>
+                      ) : item.category === 'website' ? (
+                        <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/75 backdrop-blur-md border border-[#00D4FF]/60 text-[0.72rem] font-mono font-bold text-[#7DE7FF]">
+                          <Globe className="w-3.5 h-3.5 text-[#00D4FF]" />
+                          Web Live · {curSlide + 1}/{item.slides?.length ?? 1}
+                        </span>
                       ) : (
                         <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/75 backdrop-blur-md border border-[#9B5CFF]/55 text-[0.72rem] font-mono font-bold text-[#C49BFF]">
                           <Images className="w-3.5 h-3.5" />
@@ -375,8 +386,13 @@ export const InstagramShowcase: React.FC = () => {
                               <Film className="w-3 h-3 text-[#00D4FF]" />{' '}
                               {item.typePillLabel || 'Reels'}
                             </>
+                          ) : item.category === 'website' ? (
+                            <>
+                              <Globe className="w-3 h-3 text-[#00D4FF]" />{' '}
+                              {item.typePillLabel || 'Web Live'}
+                            </>
                           ) : (
-                            'Carousel'
+                            item.typePillLabel || 'Carousel'
                           )}
                         </span>
                       )}
@@ -440,17 +456,26 @@ export const InstagramShowcase: React.FC = () => {
                             rel="noopener noreferrer"
                             onClick={(e) => e.stopPropagation()}
                             title={
-                              item.socialPlatform === 'youtube'
-                                ? `Buka channel YouTube ${item.handle}`
-                                : `Buka di Instagram (${item.handle})`
+                              item.socialPlatform === 'website'
+                                ? `Buka website live (${item.handle})`
+                                : item.socialPlatform === 'youtube'
+                                  ? `Buka channel YouTube ${item.handle}`
+                                  : `Buka di Instagram (${item.handle})`
                             }
                             className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white/15 border border-white/20 text-[0.7rem] font-head font-semibold text-white transition-all ${
-                              item.socialPlatform === 'youtube'
-                                ? 'hover:bg-gradient-to-r hover:from-[#DC2626] hover:to-[#EF4444]'
-                                : 'hover:bg-gradient-to-r hover:from-[#B87333] hover:to-[#E87A2B]'
+                              item.socialPlatform === 'website'
+                                ? 'hover:bg-gradient-to-r hover:from-[#0EA5E9] hover:to-[#00D4FF]'
+                                : item.socialPlatform === 'youtube'
+                                  ? 'hover:bg-gradient-to-r hover:from-[#DC2626] hover:to-[#EF4444]'
+                                  : 'hover:bg-gradient-to-r hover:from-[#B87333] hover:to-[#E87A2B]'
                             }`}
                           >
-                            {item.socialPlatform === 'youtube' ? (
+                            {item.socialPlatform === 'website' ? (
+                              <>
+                                <Globe className="w-3 h-3 text-[#00D4FF]" />
+                                <span>WEB</span>
+                              </>
+                            ) : item.socialPlatform === 'youtube' ? (
                               <>
                                 <Youtube className="w-3 h-3 text-[#FF5E57]" />
                                 <span>YT</span>
@@ -506,7 +531,9 @@ export const InstagramShowcase: React.FC = () => {
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-[#162038]/90 border border-[#9B5CFF]/40 hover:border-[#00D4FF] text-slate-200 hover:text-white font-head font-semibold transition-colors"
               >
-                {activeItem.socialPlatform === 'youtube' ? (
+                {activeItem.socialPlatform === 'website' ? (
+                  <Globe className="w-4 h-4 text-[#00D4FF]" />
+                ) : activeItem.socialPlatform === 'youtube' ? (
                   <Youtube className="w-4 h-4 text-[#FF5E57]" />
                 ) : (
                   <Instagram className="w-3.5 h-3.5 text-[#C49BFF]" />
@@ -569,7 +596,9 @@ export const InstagramShowcase: React.FC = () => {
                   <span className="absolute bottom-1 left-1 px-1.5 py-0.5 rounded bg-black/75 text-[0.6rem] font-mono text-white">
                     {it.type === 'video'
                       ? it.viewsLabel || it.badgeLabel || 'Video'
-                      : `${it.slides?.length} Slide`}
+                      : it.category === 'website'
+                        ? 'WEB LIVE'
+                        : `${it.slides?.length} Slide`}
                   </span>
                 </div>
                 <p className="p-2 font-head font-semibold text-[0.68rem] text-slate-200 truncate">
@@ -660,9 +689,18 @@ export const InstagramShowcase: React.FC = () => {
                   href={lightboxItem.instagramUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-gradient-to-r from-[#B87333] to-[#E87A2B] text-white font-head font-semibold text-xs"
+                  className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-white font-head font-semibold text-xs ${
+                    lightboxItem.socialPlatform === 'website'
+                      ? 'bg-gradient-to-r from-[#0EA5E9] to-[#00D4FF]'
+                      : 'bg-gradient-to-r from-[#B87333] to-[#E87A2B]'
+                  }`}
                 >
-                  Buka di Instagram <ExternalLink className="w-3 h-3" />
+                  {lightboxItem.socialPlatform === 'website'
+                    ? 'Buka Website Live'
+                    : lightboxItem.socialPlatform === 'youtube'
+                      ? 'Buka di YouTube'
+                      : 'Buka di Instagram'}{' '}
+                  <ExternalLink className="w-3 h-3" />
                 </a>
               )}
             </div>
