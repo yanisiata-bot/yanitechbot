@@ -51,10 +51,10 @@ export const IG_SHOWCASE_ITEMS: IgShowcaseItem[] = [
     socialPlatform: 'website',
     instagramUrl: 'https://tokopencilsline-bsd.vercel.app/',
     instagramCtaLabel: 'Coba Pencarian Pintar di Toko Pencils Line BSD',
-    coverUrl: './assets/showcase/web/pencilsline-mobile-search.jpg',
+    coverUrl: './assets/showcase/web/pencilsline-mobile-1.jpg',
     slides: [
-      './assets/showcase/web/pencilsline-mobile-search.jpg',
       './assets/showcase/web/pencilsline-mobile-1.jpg',
+      './assets/showcase/web/pencilsline-mobile-search.jpg',
       './assets/showcase/web/pencilsline-mobile-kategori.jpg',
     ],
     accent: 'neon',

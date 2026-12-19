@@ -2,15 +2,14 @@ import React, { useState } from 'react';
 import {
   ArrowRight,
   Bot,
-  Camera,
   Car,
   Check,
+  ChevronLeft,
+  ChevronRight,
   ExternalLink,
   FileText,
   Globe,
   Lock,
-  Search,
-  ShieldCheck,
   SlidersHorizontal,
   Sparkles,
   Table2,
@@ -31,42 +30,58 @@ const FILTER_CATEGORIES: PortfolioCategory[] = [
   'Konten & Video',
 ];
 
-type PencilsLinePreviewTab = 'search' | 'desk' | 'admin';
+const PENCILSLINE_SLIDES = [
+  {
+    id: 'main',
+    label: 'Main Display',
+    caption: 'Tampilan Utama Web · 1.811 Produk & 17 Kategori Live',
+    src: './assets/showcase/web/pencilsline-16x9-main.jpg',
+  },
+  {
+    id: 'search',
+    label: 'Cari AI & Foto',
+    caption: 'Pencarian Canggih · Padanan Kata + Foto + Tanya AI',
+    src: './assets/showcase/web/pencilsline-16x9-search.jpg',
+  },
+  {
+    id: 'hotspot',
+    label: 'Klik Barang',
+    caption: 'Sentuh Barang di Meja · Layanan & Stok Real Time',
+    src: './assets/showcase/web/pencilsline-16x9-hotspot.jpg',
+  },
+] as const;
 
-/** Interactive live preview for Toko Pencils Line BSD: Smart AI Search, Visual Desk & Hidden Owner Admin */
+/** Standard 16:9 3-slide carousel preview for Toko Pencils Line BSD */
 const PencilsLineVisualPreview: React.FC = () => {
-  const [tab, setTab] = useState<PencilsLinePreviewTab>('search');
+  const [slideIdx, setSlideIdx] = useState(0);
+  const slide = PENCILSLINE_SLIDES[slideIdx];
+
+  const prevSlide = () =>
+    setSlideIdx((prev) => (prev - 1 + PENCILSLINE_SLIDES.length) % PENCILSLINE_SLIDES.length);
+  const nextSlide = () => setSlideIdx((prev) => (prev + 1) % PENCILSLINE_SLIDES.length);
 
   return (
     <div
-      className="relative h-56 rounded-editorial overflow-hidden border border-amber-400/35 bg-[#0A1128] select-none flex flex-col"
+      className="relative rounded-editorial overflow-hidden border border-amber-400/35 bg-[#0A1128] select-none flex flex-col"
       onClick={(e) => e.stopPropagation()}
     >
-      {/* Mini Browser Chrome + Feature Switcher */}
+      {/* Mini Browser Chrome + Slide Tabs */}
       <div className="relative z-10 px-3 py-1.5 bg-[#0A1128]/95 border-b border-white/10 flex items-center justify-between gap-2">
         <div className="flex items-center gap-1.5 min-w-0">
           <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shrink-0" />
           <span className="text-[0.62rem] font-mono text-amber-300 truncate">
-            tokopencilsline-bsd
+            tokopencilsline-bsd.vercel.app
           </span>
         </div>
         <div className="flex items-center gap-1 shrink-0">
-          {(
-            [
-              { id: 'search', label: 'Cari AI' },
-              { id: 'desk', label: 'Meja Visual' },
-              { id: 'admin', label: 'Admin Owner' },
-            ] as const
-          ).map((item) => (
+          {PENCILSLINE_SLIDES.map((item, idx) => (
             <button
               key={item.id}
               type="button"
-              onClick={() => setTab(item.id)}
+              onClick={() => setSlideIdx(idx)}
               className={`px-2 py-0.5 rounded-full text-[0.58rem] font-head font-bold transition-colors ${
-                tab === item.id
-                  ? item.id === 'admin'
-                    ? 'bg-[#9B5CFF] text-white'
-                    : 'bg-amber-400 text-[#0A1128]'
+                idx === slideIdx
+                  ? 'bg-amber-400 text-[#0A1128]'
                   : 'bg-white/10 text-slate-300 hover:bg-white/20'
               }`}
             >
@@ -76,119 +91,58 @@ const PencilsLineVisualPreview: React.FC = () => {
         </div>
       </div>
 
-      {/* Preview Stage */}
-      <div className="relative flex-1 overflow-hidden">
-        {/* Background Visual */}
+      {/* Standard 16:9 Carousel Stage */}
+      <div className="relative aspect-video w-full overflow-hidden bg-[#0A1128] group/carousel">
         <img
-          src="./assets/showcase/web/pencilsline-siang.jpg"
-          alt="Tampilan Website Interaktif Toko Pencils Line BSD"
-          className={`w-full h-full object-cover object-center transition-all duration-300 ${
-            tab === 'desk' ? 'scale-100 brightness-95' : 'scale-105 blur-[2px] brightness-[0.38]'
-          }`}
+          src={slide.src}
+          alt={slide.caption}
+          className="w-full h-full object-cover object-center transition-all duration-300"
         />
 
-        {tab === 'search' && (
-          <div className="absolute inset-0 p-3 flex flex-col justify-between bg-gradient-to-t from-[#0A1128]/95 via-[#0A1128]/70 to-[#0A1128]/55">
-            <div className="flex items-center justify-between gap-2">
-              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-400/20 border border-amber-400/45 text-[0.6rem] font-mono font-semibold text-amber-200">
-                <Sparkles className="w-2.5 h-2.5 text-amber-300" />
-                1.811 Produk Live
-              </span>
-              <span className="text-[0.6rem] font-mono text-emerald-300">
-                Pencarian Pintar + Foto
-              </span>
-            </div>
+        {/* Prev / Next Carousel Arrows */}
+        <button
+          type="button"
+          onClick={prevSlide}
+          aria-label="Slide sebelumnya"
+          className="absolute left-2 top-1/2 -translate-y-1/2 z-20 w-7 h-7 rounded-full bg-black/65 hover:bg-amber-400 text-white hover:text-[#0A1128] border border-white/25 flex items-center justify-center transition-colors"
+        >
+          <ChevronLeft className="w-4 h-4" />
+        </button>
+        <button
+          type="button"
+          onClick={nextSlide}
+          aria-label="Slide berikutnya"
+          className="absolute right-2 top-1/2 -translate-y-1/2 z-20 w-7 h-7 rounded-full bg-black/65 hover:bg-amber-400 text-white hover:text-[#0A1128] border border-white/25 flex items-center justify-center transition-colors"
+        >
+          <ChevronRight className="w-4 h-4" />
+        </button>
 
-            {/* Interactive Search Bar Mock matching live site */}
-            <div className="space-y-1.5">
-              <div className="flex items-center gap-1.5">
-                <div className="flex-1 flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-[#111827]/95 border border-amber-400/55 text-[0.66rem] text-white font-mono">
-                  <Search className="w-3 h-3 text-amber-300 shrink-0" />
-                  <span className="truncate">pulpen</span>
-                </div>
-                <span
-                  title="Cari lewat Foto Kamera"
-                  className="px-2 py-1.5 rounded-lg bg-[#0EA5E9]/25 border border-[#00D4FF]/50 text-[#7DE7FF] flex items-center"
-                >
-                  <Camera className="w-3 h-3" />
-                </span>
-                <span className="px-2 py-1.5 rounded-lg bg-amber-400 text-[#0A1128] font-head font-bold text-[0.6rem] inline-flex items-center gap-1 shrink-0">
-                  <Sparkles className="w-2.5 h-2.5" />
-                  Tanya AI
-                </span>
-              </div>
-              <p className="text-[0.58rem] font-mono text-emerald-300 truncate">
-                Padanan otomatis: bolpen, bolpoin, balpen, pena, gel pen
-              </p>
-            </div>
-
-            <div className="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg bg-[#162038]/90 border border-white/10 text-[0.62rem]">
-              <span className="text-white font-head font-semibold truncate">
-                119 hasil ketemu instan · Stok real time
-              </span>
-              <span className="px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-mono text-[0.56rem] shrink-0">
-                Tersedia
-              </span>
+        {/* Subtle Bottom Caption & Dots Bar */}
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-black/85 via-black/40 to-transparent" />
+        <div className="absolute bottom-2 inset-x-3 z-10 flex items-center justify-between gap-2">
+          <span className="px-2 py-0.5 rounded bg-black/70 border border-white/15 text-[0.6rem] font-mono text-slate-100 truncate">
+            {slide.caption}
+          </span>
+          <div className="flex items-center gap-1.5 shrink-0">
+            <span className="hidden sm:inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-[#9B5CFF]/25 border border-[#9B5CFF]/45 text-[0.55rem] font-mono text-[#D5B8FF]">
+              <Lock className="w-2.5 h-2.5" />
+              Hidden Admin
+            </span>
+            <div className="flex items-center gap-1">
+              {PENCILSLINE_SLIDES.map((s, idx) => (
+                <button
+                  key={s.id}
+                  type="button"
+                  aria-label={`Pilih slide ${s.label}`}
+                  onClick={() => setSlideIdx(idx)}
+                  className={`h-1.5 rounded-full transition-all ${
+                    idx === slideIdx ? 'w-4 bg-amber-400' : 'w-1.5 bg-white/45 hover:bg-white/80'
+                  }`}
+                />
+              ))}
             </div>
           </div>
-        )}
-
-        {tab === 'desk' && (
-          <>
-            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0A1128]/85 via-transparent to-transparent" />
-            <span
-              title="Alat Tulis & Sekolah"
-              className="absolute left-[34%] top-[46%] w-3 h-3 rounded-full bg-amber-400 border border-white shadow-[0_0_12px_rgba(251,191,36,0.95)] animate-pulse"
-            />
-            <span
-              title="Printer & Jasa Cetak"
-              className="absolute left-[79%] top-[53%] w-3 h-3 rounded-full bg-[#00D4FF] border border-white shadow-[0_0_12px_rgba(0,212,255,0.95)] animate-pulse"
-            />
-            <span
-              title="Pramuka, Kado & Prakarya"
-              className="absolute left-[14%] top-[41%] w-3 h-3 rounded-full bg-pink-400 border border-white shadow-[0_0_12px_rgba(244,114,182,0.95)] animate-pulse"
-            />
-            <div className="absolute bottom-2 inset-x-3 flex items-center justify-between text-[0.62rem] font-mono text-slate-200">
-              <span className="px-2 py-0.5 rounded bg-black/70 border border-amber-400/35 text-amber-200">
-                Sentuh Barang · 17 Kategori
-              </span>
-              <span className="px-2 py-0.5 rounded bg-emerald-500/20 border border-emerald-400/40 text-emerald-300">
-                Live di Vercel
-              </span>
-            </div>
-          </>
-        )}
-
-        {tab === 'admin' && (
-          <div className="absolute inset-0 p-3 flex flex-col justify-between bg-gradient-to-br from-[#0D132B]/95 via-[#13183A]/92 to-[#1C1238]/95">
-            <div className="flex items-center justify-between gap-2">
-              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#9B5CFF]/25 border border-[#9B5CFF]/55 text-[0.58rem] font-mono font-bold text-[#D5B8FF]">
-                <Lock className="w-2.5 h-2.5" />
-                Akses Tersembunyi · Pemilik
-              </span>
-              <span className="inline-flex items-center gap-1 text-[0.58rem] font-mono text-emerald-300">
-                <ShieldCheck className="w-3 h-3" />
-                Terproteksi
-              </span>
-            </div>
-
-            <div className="grid grid-cols-2 gap-1.5 text-[0.6rem]">
-              <div className="rounded-lg bg-[#0A1128]/90 border border-[#00D4FF]/30 p-2">
-                <p className="font-mono text-[0.54rem] text-[#00D4FF] uppercase">Sync Kasir iPos 5</p>
-                <p className="font-head font-bold text-white mt-0.5">1.811 SKU Live</p>
-              </div>
-              <div className="rounded-lg bg-[#0A1128]/90 border border-emerald-400/30 p-2">
-                <p className="font-mono text-[0.54rem] text-emerald-300 uppercase">Status Toko</p>
-                <p className="font-head font-bold text-white mt-0.5">Kontrol 1 Klik</p>
-              </div>
-            </div>
-
-            <div className="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg bg-[#0A1128]/85 border border-[#9B5CFF]/30 text-[0.58rem] font-mono text-slate-200">
-              <span className="truncate">Kelola katalog, harga, promo &amp; AI dari HP</span>
-              <span className="text-[#C49BFF] shrink-0">Owner Only</span>
-            </div>
-          </div>
-        )}
+        </div>
       </div>
     </div>
   );
