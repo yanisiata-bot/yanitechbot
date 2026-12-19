@@ -2,11 +2,15 @@ import React, { useState } from 'react';
 import {
   ArrowRight,
   Bot,
+  Camera,
   Car,
   Check,
   ExternalLink,
   FileText,
   Globe,
+  Lock,
+  Search,
+  ShieldCheck,
   SlidersHorizontal,
   Sparkles,
   Table2,
@@ -27,79 +31,164 @@ const FILTER_CATEGORIES: PortfolioCategory[] = [
   'Konten & Video',
 ];
 
-const PENCILSLINE_SCENES = [
-  { id: 'pagi', label: 'Pagi', src: './assets/showcase/web/pencilsline-pagi.jpg' },
-  { id: 'siang', label: 'Siang', src: './assets/showcase/web/pencilsline-siang.jpg' },
-  { id: 'malam', label: 'Malam', src: './assets/showcase/web/pencilsline-malam.jpg' },
-] as const;
+type PencilsLinePreviewTab = 'search' | 'desk' | 'admin';
 
-/** Interactive live preview for Toko Pencils Line BSD desk catalog */
+/** Interactive live preview for Toko Pencils Line BSD: Smart AI Search, Visual Desk & Hidden Owner Admin */
 const PencilsLineVisualPreview: React.FC = () => {
-  const [sceneIdx, setSceneIdx] = useState(1);
-  const scene = PENCILSLINE_SCENES[sceneIdx];
+  const [tab, setTab] = useState<PencilsLinePreviewTab>('search');
 
   return (
     <div
       className="relative h-56 rounded-editorial overflow-hidden border border-amber-400/35 bg-[#0A1128] select-none flex flex-col"
       onClick={(e) => e.stopPropagation()}
     >
-      {/* Mini Browser Chrome */}
-      <div className="relative z-10 px-3 py-1.5 bg-[#0A1128]/92 border-b border-white/10 flex items-center justify-between gap-2">
+      {/* Mini Browser Chrome + Feature Switcher */}
+      <div className="relative z-10 px-3 py-1.5 bg-[#0A1128]/95 border-b border-white/10 flex items-center justify-between gap-2">
         <div className="flex items-center gap-1.5 min-w-0">
           <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shrink-0" />
-          <span className="text-[0.64rem] font-mono text-amber-300 truncate">
-            tokopencilsline-bsd.vercel.app
+          <span className="text-[0.62rem] font-mono text-amber-300 truncate">
+            tokopencilsline-bsd
           </span>
         </div>
         <div className="flex items-center gap-1 shrink-0">
-          {PENCILSLINE_SCENES.map((s, idx) => (
+          {(
+            [
+              { id: 'search', label: 'Cari AI' },
+              { id: 'desk', label: 'Meja Visual' },
+              { id: 'admin', label: 'Admin Owner' },
+            ] as const
+          ).map((item) => (
             <button
-              key={s.id}
+              key={item.id}
               type="button"
-              onClick={() => setSceneIdx(idx)}
-              className={`px-2 py-0.5 rounded-full text-[0.6rem] font-head font-bold transition-colors ${
-                idx === sceneIdx
-                  ? 'bg-amber-400 text-[#0A1128]'
+              onClick={() => setTab(item.id)}
+              className={`px-2 py-0.5 rounded-full text-[0.58rem] font-head font-bold transition-colors ${
+                tab === item.id
+                  ? item.id === 'admin'
+                    ? 'bg-[#9B5CFF] text-white'
+                    : 'bg-amber-400 text-[#0A1128]'
                   : 'bg-white/10 text-slate-300 hover:bg-white/20'
               }`}
             >
-              {s.label}
+              {item.label}
             </button>
           ))}
         </div>
       </div>
 
-      {/* Desk Visual with Pulsing Category Pins */}
+      {/* Preview Stage */}
       <div className="relative flex-1 overflow-hidden">
+        {/* Background Visual */}
         <img
-          src={scene.src}
-          alt={`Meja Katalog Toko Pencils Line BSD (${scene.label})`}
-          className="w-full h-full object-cover object-center transition-all duration-300"
-        />
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0A1128]/80 via-transparent to-transparent" />
-
-        {/* Sample Interactive Hotspot Dots matching the live site */}
-        <span
-          title="ATK & Sekolah"
-          className="absolute left-[34%] top-[46%] w-3 h-3 rounded-full bg-amber-400 border border-white shadow-[0_0_12px_rgba(251,191,36,0.95)] animate-pulse"
-        />
-        <span
-          title="Printer & Tinta"
-          className="absolute left-[79%] top-[53%] w-3 h-3 rounded-full bg-[#00D4FF] border border-white shadow-[0_0_12px_rgba(0,212,255,0.95)] animate-pulse"
-        />
-        <span
-          title="Perlengkapan Pramuka & Kado"
-          className="absolute left-[14%] top-[41%] w-3 h-3 rounded-full bg-pink-400 border border-white shadow-[0_0_12px_rgba(244,114,182,0.95)] animate-pulse"
+          src="./assets/showcase/web/pencilsline-siang.jpg"
+          alt="Tampilan Website Interaktif Toko Pencils Line BSD"
+          className={`w-full h-full object-cover object-center transition-all duration-300 ${
+            tab === 'desk' ? 'scale-100 brightness-95' : 'scale-105 blur-[2px] brightness-[0.38]'
+          }`}
         />
 
-        <div className="absolute bottom-2 inset-x-3 flex items-center justify-between text-[0.64rem] font-mono text-slate-200">
-          <span className="px-2 py-0.5 rounded bg-black/65 border border-amber-400/35 text-amber-200">
-            Klik Pagi / Siang / Malam
-          </span>
-          <span className="px-2 py-0.5 rounded bg-emerald-500/20 border border-emerald-400/40 text-emerald-300">
-            Live di Vercel
-          </span>
-        </div>
+        {tab === 'search' && (
+          <div className="absolute inset-0 p-3 flex flex-col justify-between bg-gradient-to-t from-[#0A1128]/95 via-[#0A1128]/70 to-[#0A1128]/55">
+            <div className="flex items-center justify-between gap-2">
+              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-400/20 border border-amber-400/45 text-[0.6rem] font-mono font-semibold text-amber-200">
+                <Sparkles className="w-2.5 h-2.5 text-amber-300" />
+                1.811 Produk Live
+              </span>
+              <span className="text-[0.6rem] font-mono text-emerald-300">
+                Pencarian Pintar + Foto
+              </span>
+            </div>
+
+            {/* Interactive Search Bar Mock matching live site */}
+            <div className="space-y-1.5">
+              <div className="flex items-center gap-1.5">
+                <div className="flex-1 flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-[#111827]/95 border border-amber-400/55 text-[0.66rem] text-white font-mono">
+                  <Search className="w-3 h-3 text-amber-300 shrink-0" />
+                  <span className="truncate">pulpen</span>
+                </div>
+                <span
+                  title="Cari lewat Foto Kamera"
+                  className="px-2 py-1.5 rounded-lg bg-[#0EA5E9]/25 border border-[#00D4FF]/50 text-[#7DE7FF] flex items-center"
+                >
+                  <Camera className="w-3 h-3" />
+                </span>
+                <span className="px-2 py-1.5 rounded-lg bg-amber-400 text-[#0A1128] font-head font-bold text-[0.6rem] inline-flex items-center gap-1 shrink-0">
+                  <Sparkles className="w-2.5 h-2.5" />
+                  Tanya AI
+                </span>
+              </div>
+              <p className="text-[0.58rem] font-mono text-emerald-300 truncate">
+                Padanan otomatis: bolpen, bolpoin, balpen, pena, gel pen
+              </p>
+            </div>
+
+            <div className="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg bg-[#162038]/90 border border-white/10 text-[0.62rem]">
+              <span className="text-white font-head font-semibold truncate">
+                119 hasil ketemu instan · Stok real time
+              </span>
+              <span className="px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-mono text-[0.56rem] shrink-0">
+                Tersedia
+              </span>
+            </div>
+          </div>
+        )}
+
+        {tab === 'desk' && (
+          <>
+            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0A1128]/85 via-transparent to-transparent" />
+            <span
+              title="Alat Tulis & Sekolah"
+              className="absolute left-[34%] top-[46%] w-3 h-3 rounded-full bg-amber-400 border border-white shadow-[0_0_12px_rgba(251,191,36,0.95)] animate-pulse"
+            />
+            <span
+              title="Printer & Jasa Cetak"
+              className="absolute left-[79%] top-[53%] w-3 h-3 rounded-full bg-[#00D4FF] border border-white shadow-[0_0_12px_rgba(0,212,255,0.95)] animate-pulse"
+            />
+            <span
+              title="Pramuka, Kado & Prakarya"
+              className="absolute left-[14%] top-[41%] w-3 h-3 rounded-full bg-pink-400 border border-white shadow-[0_0_12px_rgba(244,114,182,0.95)] animate-pulse"
+            />
+            <div className="absolute bottom-2 inset-x-3 flex items-center justify-between text-[0.62rem] font-mono text-slate-200">
+              <span className="px-2 py-0.5 rounded bg-black/70 border border-amber-400/35 text-amber-200">
+                Sentuh Barang · 17 Kategori
+              </span>
+              <span className="px-2 py-0.5 rounded bg-emerald-500/20 border border-emerald-400/40 text-emerald-300">
+                Live di Vercel
+              </span>
+            </div>
+          </>
+        )}
+
+        {tab === 'admin' && (
+          <div className="absolute inset-0 p-3 flex flex-col justify-between bg-gradient-to-br from-[#0D132B]/95 via-[#13183A]/92 to-[#1C1238]/95">
+            <div className="flex items-center justify-between gap-2">
+              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#9B5CFF]/25 border border-[#9B5CFF]/55 text-[0.58rem] font-mono font-bold text-[#D5B8FF]">
+                <Lock className="w-2.5 h-2.5" />
+                Akses Tersembunyi · Pemilik
+              </span>
+              <span className="inline-flex items-center gap-1 text-[0.58rem] font-mono text-emerald-300">
+                <ShieldCheck className="w-3 h-3" />
+                Terproteksi
+              </span>
+            </div>
+
+            <div className="grid grid-cols-2 gap-1.5 text-[0.6rem]">
+              <div className="rounded-lg bg-[#0A1128]/90 border border-[#00D4FF]/30 p-2">
+                <p className="font-mono text-[0.54rem] text-[#00D4FF] uppercase">Sync Kasir iPos 5</p>
+                <p className="font-head font-bold text-white mt-0.5">1.811 SKU Live</p>
+              </div>
+              <div className="rounded-lg bg-[#0A1128]/90 border border-emerald-400/30 p-2">
+                <p className="font-mono text-[0.54rem] text-emerald-300 uppercase">Status Toko</p>
+                <p className="font-head font-bold text-white mt-0.5">Kontrol 1 Klik</p>
+              </div>
+            </div>
+
+            <div className="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg bg-[#0A1128]/85 border border-[#9B5CFF]/30 text-[0.58rem] font-mono text-slate-200">
+              <span className="truncate">Kelola katalog, harga, promo &amp; AI dari HP</span>
+              <span className="text-[#C49BFF] shrink-0">Owner Only</span>
+            </div>
+          </div>
+        )}
       </div>
     </div>
   );

@@ -627,26 +627,31 @@ export const PRICING_PACKAGES: PricingPackage[] = [
 export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
   {
     id: 'toko-pencils-line-bsd',
-    title: 'Toko Pencils Line BSD: Toko Offline Rasa Digital yang Akrab',
+    title: 'Toko Pencils Line BSD: Cari Barang Secepat Ngobrol, Kontrol Toko dari Genggaman',
     category: 'Web & App',
-    typeBadge: 'Live Website · Toko Offline',
+    typeBadge: 'Live Website · AI Search & Admin',
     clientTag: 'Toko ATK, Kebutuhan Sekolah, Kantor & Print di Kencana Loka BSD',
     liveUrl: 'https://tokopencilsline-bsd.vercel.app/',
     summary:
-      'Bikin toko offline langganan warga BSD terasa hadir langsung di HP sebelum keluar rumah. Dari orang tua yang buru-buru cari perlengkapan sekolah anak sampai yang butuh print dadakan, semua bisa cek 1.811 produk live, tanya AI, atau langsung chat Kak Ika tanpa takut zonk di jalan.',
+      'Bikin belanja di toko offline terasa semudah nanya langsung ke penjaga yang paling hafal isi rak. Pembeli tinggal sentuh barang di meja visual, ketik seingatnya (otomatis paham padanan kata), foto barangnya, atau Tanya AI. Sementara di balik layar, pemilik toko punya panel Admin tersembunyi yang lengkap buat ngatur 1.811 produk dan operasional toko dengan tenang.',
     problem:
-      'Banyak pembeli sekitar BSD males keluar rumah cuma buat nebak-nebak barangnya ready atau nggak, apalagi pas mepet butuh alat tulis anak atau print kantor. Kalau semua harus tanya manual lewat chat, pembeli keburu ribet dan kasir toko juga kewalahan.',
+      'Di toko ATK dengan ribuan jenis barang, pembeli sering lupa nama persis produknya dan ragu datang kalau ternyata stok kosong. Di sisi lain, pemilik toko juga butuh kendali penuh atas stok, harga, dan layanan harian tanpa harus selalu terpaku di depan komputer kasir.',
     solution: [
-      'Meja katalog visual yang hangat dan hidup dengan suasana Pagi, Siang, sampai Malam yang terasa kayak mampir langsung ke toko',
-      'Tersambung live ke 1.811 stok kasir iPos 5 lengkap dengan fitur Tanya AI dan cari barang lewat foto biar nggak bingung nama produknya',
-      'Status toko buka real time, keranjang belanja praktis, plus tombol Bantuan Kak Ika via WA dan arah Google Maps sekali tap',
+      'Pencarian super interaktif dan canggih: paham padanan kata otomatis (ketik pulpen langsung ketemu bolpen sampai gel pen), cari lewat foto kamera, asisten Tanya AI, plus meja visual yang tinggal sentuh',
+      'Tersambung live ke 1.811 stok kasir iPos 5 biar pembeli bisa cek barang ready beneran, masukin keranjang, atau langsung chat Kak Ika via WA tanpa takut kecele di jalan',
+      'Panel Admin tersembunyi khusus pemilik toko yang lengkap tapi nggak kelihatan pengunjung biasa, buat pantau sinkronisasi stok, atur status toko, dan kelola katalog langsung dari HP kapan aja',
     ],
     metrics: [
+      { label: 'Pencarian', value: 'AI + Foto + Padanan' },
       { label: 'Katalog Live', value: '1.811 Produk' },
-      { label: 'Fitur Pintar', value: 'Tanya AI + Foto' },
-      { label: 'Koneksi', value: 'iPos 5 + WA' },
+      { label: 'Kontrol Owner', value: 'Hidden Admin Panel' },
     ],
-    stackOrDeliverables: ['Interactive Visual Desk', 'Live iPos 5 Sync', 'Tanya AI & Photo Search', 'WA & Maps Integration'],
+    stackOrDeliverables: [
+      'Interactive AI & Photo Search',
+      'Hidden Owner Admin Panel',
+      'Live iPos 5 Sync (1.811 SKU)',
+      'WA & Maps Integration',
+    ],
     visualType: 'pencilsline-web',
   },
   {

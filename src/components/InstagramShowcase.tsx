@@ -142,7 +142,7 @@ export const InstagramShowcase: React.FC = () => {
 
           <p className="mt-4 text-slate-300 text-sm sm:text-base leading-relaxed">
             Semua ini beneran bikinan kita sendiri. Ada{' '}
-            <strong className="text-white">Website Katalog Interaktif</strong>{' '}
+            <strong className="text-white">Website Pencarian AI &amp; Panel Admin Pemilik</strong>{' '}
             <strong className="text-[#00D4FF]">Toko Pencils Line BSD</strong>,{' '}
             <strong className="text-white">6 Reels</strong>{' '}
             <strong className="text-[#00D4FF]">@yanitech</strong> (tembus{' '}
